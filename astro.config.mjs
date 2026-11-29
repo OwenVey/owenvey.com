@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
+import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,4 +11,6 @@ export default defineConfig({
   // transforms (avoids an Images binding). The headshot is pre-optimized in public/images.
   session: false,
   adapter: cloudflare({ imageService: 'passthrough' }),
+  // Icons are inlined as SVG at build time: Lucide for UI, Tabler for brand logos.
+  integrations: [icon()],
 });

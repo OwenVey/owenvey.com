@@ -59,6 +59,7 @@ body {
 }
 .toggle:hover { border-color: var(--border-hover); rotate: -15deg; }
 .toggle[hidden] { display: none; }
+.toggle svg { width: 18px; height: 18px; }
 .toggle .moon { display: none; }
 .toggle[data-current="dark"] .sun { display: none; }
 .toggle[data-current="dark"] .moon { display: block; }
@@ -102,6 +103,7 @@ h1 mark {
   font-size: 0.9375rem; font-weight: 600; color: var(--text); text-decoration: none;
   transition: border-color 150ms var(--ease), background-color 150ms var(--ease), translate 150ms var(--ease);
 }
+.links a svg { width: 16px; height: 16px; flex: none; }
 .links a:hover { border-color: var(--border-hover); translate: 0 -1px; }
 .links a.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .links a.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }

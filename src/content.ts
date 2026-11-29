@@ -19,9 +19,9 @@ export const intro = {
 // PLACEHOLDER: an address that reaches you (owenvey.com has no email set up yet)
 export const email = "hello@owenvey.com";
 
-// `icon` matches a key in src/icons.ts
+// `icon` is any Iconify name from an installed set, e.g. "lucide:globe" or "tabler:brand-x"
 export const links = [
-  { label: "GitHub", href: "https://github.com/OwenVey", icon: "github" },
+  { label: "GitHub", href: "https://github.com/OwenVey", icon: "tabler:brand-github" },
   // PLACEHOLDER: your LinkedIn URL
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "tabler:brand-linkedin" },
 ] as const;
