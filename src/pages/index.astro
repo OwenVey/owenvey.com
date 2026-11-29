@@ -2,6 +2,7 @@
 import "@fontsource-variable/inter";
 import "../styles/global.css";
 import { site, intro, email, links } from "../content";
+import { icons } from "../icons";
 ---
 
 <!doctype html>
@@ -62,11 +63,16 @@ import { site, intro, email, links } from "../content";
 				<h1>{intro.greeting} <mark>{intro.highlight}</mark>.</h1>
 				<p class="bio">{intro.bio}</p>
 				<ul class="links" role="list">
-					<li><a class="primary" href={`mailto:${email}`}>Say hello</a></li>
+					<li>
+						<a class="primary" href={`mailto:${email}`}><Fragment set:html={icons.mail} />Say hello</a>
+					</li>
 					{
 						links.map((l) => (
 							<li>
-								<a href={l.href}>{l.label}</a>
+								<a href={l.href}>
+									<Fragment set:html={icons[l.icon]} />
+									{l.label}
+								</a>
 							</li>
 						))
 					}

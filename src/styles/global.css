@@ -70,7 +70,7 @@ body {
   gap: 48px;
   align-items: center;
   width: 100%;
-  max-width: 760px;
+  max-width: 840px;
 }
 
 .photo {
@@ -97,7 +97,7 @@ h1 mark {
 
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .links a {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 16px;
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
   border: 1.5px solid var(--border); border-radius: 10px;
   font-size: 0.9375rem; font-weight: 600; color: var(--text); text-decoration: none;
   transition: border-color 150ms var(--ease), background-color 150ms var(--ease), translate 150ms var(--ease);
