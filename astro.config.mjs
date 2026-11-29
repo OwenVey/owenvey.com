@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
 import icon from 'astro-icon';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +12,6 @@ export default defineConfig({
   // transforms (avoids an Images binding). The headshot is pre-optimized in public/images.
   session: false,
   adapter: cloudflare({ imageService: 'passthrough' }),
-  // Tabler icons, inlined as SVG at build time.
-  integrations: [icon()],
+  // Tabler icons, inlined as SVG at build time; sitemap-index.xml for search engines.
+  integrations: [icon(), sitemap()],
 });
