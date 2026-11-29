@@ -1,0 +1,20 @@
+---
+import { Icon } from "astro-icon/components";
+import Base from "../layouts/Base.astro";
+import { site } from "../content";
+---
+
+<Base title={`Page not found | ${site.name}`} noindex>
+	<main class="intro">
+		<div class="photo tile" aria-hidden="true">404</div>
+		<div>
+			<h1>Nothing <mark>here</mark>.</h1>
+			<p class="bio">That page doesn't exist, or it moved. The good stuff is back on the home page.</p>
+			<ul class="links" role="list">
+				<li>
+					<a class="primary" href="/"><Icon name="tabler:arrow-left" aria-hidden="true" />Back home</a>
+				</li>
+			</ul>
+		</div>
+	</main>
+</Base>
