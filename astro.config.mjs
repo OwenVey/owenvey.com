@@ -11,6 +11,6 @@ export default defineConfig({
   // transforms (avoids an Images binding). The headshot is pre-optimized in public/images.
   session: false,
   adapter: cloudflare({ imageService: 'passthrough' }),
-  // Icons are inlined as SVG at build time: Lucide for UI, Tabler for brand logos.
+  // Tabler icons, inlined as SVG at build time.
   integrations: [icon()],
 });

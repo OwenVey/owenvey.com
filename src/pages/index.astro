@@ -28,8 +28,8 @@ import { Icon } from "astro-icon/components";
 	</head>
 	<body>
 		<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme" hidden>
-			<Icon class="sun" name="lucide:sun" aria-hidden="true" />
-			<Icon class="moon" name="lucide:moon" aria-hidden="true" />
+			<Icon class="sun" name="tabler:sun" aria-hidden="true" />
+			<Icon class="moon" name="tabler:moon" aria-hidden="true" />
 		</button>
 
 		<main class="intro">
@@ -50,7 +50,7 @@ import { Icon } from "astro-icon/components";
 				<p class="bio">{intro.bio}</p>
 				<ul class="links" role="list">
 					<li>
-						<a class="primary" href={`mailto:${email}`}><Icon name="lucide:mail" aria-hidden="true" />Say hello</a>
+						<a class="primary" href={`mailto:${email}`}><Icon name="tabler:mail" aria-hidden="true" />Say hello</a>
 					</li>
 					{
 						links.map((l) => (

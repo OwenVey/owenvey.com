@@ -19,7 +19,7 @@ export const intro = {
 // PLACEHOLDER: an address that reaches you (owenvey.com has no email set up yet)
 export const email = "hello@owenvey.com";
 
-// `icon` is any Iconify name from an installed set, e.g. "lucide:globe" or "tabler:brand-x"
+// `icon` is any Iconify name from an installed set, e.g. "tabler:world" or "tabler:brand-x" (browse at tabler.io/icons)
 export const links = [
   { label: "GitHub", href: "https://github.com/OwenVey", icon: "tabler:brand-github" },
   // PLACEHOLDER: your LinkedIn URL
