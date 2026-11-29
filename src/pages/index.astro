@@ -3,6 +3,20 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import { site, intro, email, links } from "../content";
 import { Icon } from "astro-icon/components";
+
+const ogImage = new URL(site.ogImage, site.url).href;
+
+// Tells search engines who this site is about (and which profiles are yours).
+const personSchema = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: site.name,
+	url: site.url,
+	image: new URL("/images/headshot-960.jpg", site.url).href,
+	jobTitle: site.jobTitle,
+	description: site.description,
+	sameAs: links.map((l) => l.href),
+};
 ---
 
 <!doctype html>
@@ -10,14 +24,38 @@ import { Icon } from "astro-icon/components";
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{site.name}</title>
+		<title>{site.title}</title>
 		<meta name="description" content={site.description} />
+		<meta name="author" content={site.name} />
 		<link rel="canonical" href={site.url} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta property="og:title" content={site.name} />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+
+		<meta property="og:type" content="profile" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={site.title} />
 		<meta property="og:description" content={site.description} />
 		<meta property="og:url" content={site.url} />
-		<meta property="og:image" content={`${site.url}/images/headshot-960.jpg`} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={site.ogImageAlt} />
+		<meta property="profile:first_name" content="Owen" />
+		<meta property="profile:last_name" content="Vey" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={site.title} />
+		<meta name="twitter:description" content={site.description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={site.ogImageAlt} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 		<script is:inline>
 			// Apply a saved theme before first paint; with nothing saved, the system setting wins.
 			try {
@@ -55,7 +93,7 @@ import { Icon } from "astro-icon/components";
 					{
 						links.map((l) => (
 							<li>
-								<a href={l.href}>
+								<a href={l.href} rel="me">
 									<Icon name={l.icon} aria-hidden="true" />
 									{l.label}
 								</a>
