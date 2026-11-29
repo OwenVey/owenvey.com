@@ -1,7 +1,7 @@
 ---
 // Minimal page shell (fonts, styles, favicons, theme toggle). Used by the 404 page;
 // the home page keeps its own <head> because it carries the SEO and link-preview tags.
-import "@fontsource-variable/inter";
+import { Font } from "astro:assets";
 import "../styles/global.css";
 import { Icon } from "astro-icon/components";
 import { site } from "../content";
@@ -17,6 +17,7 @@ const { title = site.name, noindex = false } = Astro.props;
 <!doctype html>
 <html lang="en">
 	<head>
+		<Font cssVariable="--font-nunito" preload />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>

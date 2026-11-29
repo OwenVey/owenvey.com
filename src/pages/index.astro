@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/inter";
+import { Font } from "astro:assets";
 import "../styles/global.css";
 import { site, intro, email, links } from "../content";
 import { Icon } from "astro-icon/components";
@@ -22,6 +22,7 @@ const personSchema = {
 <!doctype html>
 <html lang="en">
 	<head>
+		<Font cssVariable="--font-nunito" preload />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{site.title}</title>

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
 import icon from 'astro-icon';
@@ -14,4 +14,16 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'passthrough' }),
   // Tabler icons, inlined as SVG at build time; sitemap-index.xml for search engines.
   integrations: [icon(), sitemap()],
+  // Nunito, self-hosted at build time. One variable file covers every weight.
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Nunito',
+      cssVariable: '--font-nunito',
+      weights: ['200 1000'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+    },
+  ],
 });
