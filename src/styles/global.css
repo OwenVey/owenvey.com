@@ -9,7 +9,7 @@
   --accent-hover: #e94a10;
   --on-accent: #fff;
   --highlight: #ffd2bf;
-  --font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font: var(--font-nunito);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -86,7 +86,7 @@ body {
 .tile {
   display: grid; place-items: center;
   background: var(--accent); color: var(--on-accent);
-  font-size: 3.25rem; font-weight: 700; letter-spacing: -0.05em;
+  font-size: 3.25rem; font-weight: 800; letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 40rem) { .tile { font-size: 2.75rem; } }
@@ -94,13 +94,13 @@ body {
 h1 {
   margin: 0 0 12px;
   font-size: clamp(2.5rem, 6vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 h1 mark {
   color: inherit;
-  background: linear-gradient(transparent 62%, var(--highlight) 62%);
+  background: linear-gradient(transparent 52%, var(--highlight) 52% 84%, transparent 84%);
 }
 
 .bio { margin: 0 0 24px; max-width: 52ch; font-size: 1.125rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
@@ -109,7 +109,7 @@ h1 mark {
 .links a {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
   border: 1.5px solid var(--border); border-radius: 10px;
-  font-size: 0.9375rem; font-weight: 600; color: var(--text); text-decoration: none;
+  font-size: 0.9375rem; font-weight: 700; color: var(--text); text-decoration: none;
   transition: border-color 150ms var(--ease), background-color 150ms var(--ease), translate 150ms var(--ease);
 }
 .links a svg { width: 16px; height: 16px; flex: none; }
