@@ -10,6 +10,10 @@ export default defineConfig({
 		env: {
 			ASSETS: bindings.assets(),
 		},
+		// Unknown paths get dist/404.html (with a 404 status) straight from the asset layer.
+		assets: {
+			notFoundHandling: "404-page",
+		},
 		// Both hostnames serve the site; a Cloudflare redirect rule sends www to the apex.
 		domains: ["owenvey.com", "www.owenvey.com"],
 		observability: {
