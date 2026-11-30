@@ -1,5 +1,6 @@
 ---
 // Minimal page shell (fonts, styles, favicons, theme toggle). Used by the 404 page;
+// pass bodyClass="home" to get the blueprint guides and entrance animation.
 // the home page keeps its own <head> because it carries the SEO and link-preview tags.
 import { Font } from "astro:assets";
 import "../styles/global.css";
@@ -9,15 +10,17 @@ import { site } from "../content";
 interface Props {
 	title?: string;
 	noindex?: boolean;
+	bodyClass?: string;
 }
 
-const { title = site.name, noindex = false } = Astro.props;
+const { title = site.name, noindex = false, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<Font cssVariable="--font-nunito" preload />
+		<Font cssVariable="--font-sans" preload />
+		<Font cssVariable="--font-mono" />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
@@ -35,7 +38,7 @@ const { title = site.name, noindex = false } = Astro.props;
 			} catch {}
 		</script>
 	</head>
-	<body>
+	<body class={bodyClass}>
 		<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme" hidden>
 			<Icon class="sun" name="tabler:sun" aria-hidden="true" />
 			<Icon class="moon" name="tabler:moon" aria-hidden="true" />
@@ -44,27 +47,7 @@ const { title = site.name, noindex = false } = Astro.props;
 		<slot />
 
 		<script>
-			const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-			if (btn) {
-				const root = document.documentElement;
-				const media = window.matchMedia("(prefers-color-scheme: dark)");
-				const current = () => root.dataset.theme ?? (media.matches ? "dark" : "light");
-				const sync = () => {
-					btn.setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`);
-					btn.dataset.current = current();
-				};
-				btn.hidden = false;
-				sync();
-				media.addEventListener("change", sync);
-				btn.addEventListener("click", () => {
-					const next = current() === "dark" ? "light" : "dark";
-					root.dataset.theme = next;
-					try {
-						localStorage.setItem("theme", next);
-					} catch {}
-					sync();
-				});
-			}
+			import "../scripts/theme-toggle";
 		</script>
 	</body>
 </html>
