@@ -10,6 +10,7 @@ export const site = {
   // PLACEHOLDER: meta description for search results and link previews
   description: "Owen Vey is a front end developer who builds fast, simple websites and web apps with clean UX.",
   // Link preview image (1200×630). Regenerate it if your name, bio or photo change.
+  // Keep it under about 300 KB, or WhatsApp won't show it.
   ogImage: "/og.jpg",
   ogImageAlt: "Owen Vey, front end developer building fast, simple websites and web apps.",
 };
@@ -25,6 +26,7 @@ export const intro = {
 export const email = "owen.vey@gmail.com";
 
 // Drop your résumé PDF at public/resume.pdf. `filename` is what it saves as when downloaded.
+// Set the PDF's title and author when exporting it, because Google shows them in search results.
 export const resume = { href: "/resume.pdf", filename: "Owen Vey Resume.pdf" };
 
 // Newest first. `summary` is one or two sentences: what you built and what it changed.

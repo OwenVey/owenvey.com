@@ -7,6 +7,8 @@
   --muted: light-dark(#555, #a3a3a0);
   --border: light-dark(#e2e2e2, #2e2e2c);
   --border-hover: light-dark(#c8c8c8, #4a4a47);
+  /* White on this orange is 3.1:1, below WCAG AA for body-size text: a deliberate trade for the
+     brighter color, so keep text on it large or bold. */
   --accent: #ff5a1f;
   --accent-hover: #e94a10;
   --on-accent: #fff;
