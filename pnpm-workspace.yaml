@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@iconify-json/tabler@1.2.48'
+  - cf@1.0.0-rc.7
