@@ -1,7 +1,7 @@
 ---
-// Minimal page shell (fonts, styles, favicons, theme toggle). Used by the 404 page;
-// pass bodyClass="home" to get the blueprint guides and entrance animation.
-// the home page keeps its own <head> because it carries the SEO and link-preview tags.
+// The page shell every page shares: fonts, styles, favicons, the theme script, and the blueprint
+// frame (theme toggle above the top rule, optional labels under the top and bottom rules).
+// Pages add their own <head> tags (SEO, link previews) through the "head" slot.
 import { Font } from "astro:assets";
 import "../styles/global.css";
 import { Icon } from "astro-icon/components";
@@ -11,9 +11,13 @@ interface Props {
 	title?: string;
 	noindex?: boolean;
 	bodyClass?: string;
+	/** monospace label under the top rule */
+	label?: string;
+	/** monospace label under the bottom rule */
+	footer?: string;
 }
 
-const { title = site.name, noindex = false, bodyClass } = Astro.props;
+const { title = site.name, noindex = false, bodyClass, label, footer } = Astro.props;
 ---
 
 <!doctype html>
@@ -30,21 +34,29 @@ const { title = site.name, noindex = false, bodyClass } = Astro.props;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+		<slot name="head" />
 		<script is:inline>
 			// Apply a saved theme before first paint; with nothing saved, the system setting wins.
 			try {
 				const saved = localStorage.getItem("theme");
 				if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
 			} catch {}
+			// Opt in to the scroll reveal (see scripts/reveal.ts) unless the visitor prefers reduced motion.
+			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal-on");
 		</script>
 	</head>
 	<body class={bodyClass}>
-		<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme" hidden>
-			<Icon class="sun" name="tabler:sun" aria-hidden="true" />
-			<Icon class="moon" name="tabler:moon" aria-hidden="true" />
-		</button>
-
-		<slot />
+		<div class="page">
+			{label && <span class="label label-start" aria-hidden="true">{label}</span>}
+			<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme" hidden>
+				<Icon class="sun" name="tabler:sun" aria-hidden="true" />
+				<Icon class="moon" name="tabler:moon" aria-hidden="true" />
+			</button>
+			<main>
+				<slot />
+			</main>
+			{footer && <footer class="label label-foot">{footer}</footer>}
+		</div>
 
 		<script>
 			import "../scripts/theme-toggle";

@@ -28,8 +28,8 @@ export const email = "owen.vey@gmail.com";
 export const resume = { href: "/resume.pdf", filename: "Owen Vey Resume.pdf" };
 
 // Newest first. `summary` is one or two sentences: what you built and what it changed.
-// `logo` is an SVG in public/images/logos. It sits on a white tile in light mode; in dark mode the tile
-// takes the company's `brand` color and the logo turns white.
+// `logo` is a single-color SVG in public/images/logos, used as a mask and tinted with CSS: `brand`-colored
+// on a white tile in light mode, white on a `brand`-colored tile in dark mode.
 export const experience = [
   {
     company: "Mutual of Omaha",

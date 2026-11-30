@@ -4,20 +4,17 @@ import Base from "../layouts/Base.astro";
 import { site } from "../content";
 ---
 
-<Base title={`Page not found | ${site.name}`} noindex bodyClass="home is-404">
-	<main class="page">
-		<span class="label label-start" aria-hidden="true">Err / 404 — sheet not found</span>
-		<div class="intro">
-			<div class="photo tile" aria-hidden="true">404</div>
-			<div>
-				<h1>Nothing <mark>here</mark>.</h1>
-				<p class="bio">That page doesn't exist, or it moved. The good stuff is back on the home page.</p>
-				<ul class="links" role="list">
-					<li>
-						<a class="primary" href="/"><Icon name="tabler:arrow-left" aria-hidden="true" />Back home</a>
-					</li>
-				</ul>
-			</div>
+<Base title={`Page not found | ${site.name}`} noindex bodyClass="is-404" label="Err / 404 — sheet not found">
+	<div class="intro">
+		<div class="photo tile" aria-hidden="true">404</div>
+		<div>
+			<h1>Nothing <mark>here</mark>.</h1>
+			<p class="bio">That page doesn't exist, or it moved. The good stuff is back on the home page.</p>
+			<ul class="links" role="list">
+				<li>
+					<a class="primary" href="/"><Icon name="tabler:arrow-left" aria-hidden="true" />Back home</a>
+				</li>
+			</ul>
 		</div>
-	</main>
+	</div>
 </Base>

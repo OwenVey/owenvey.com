@@ -1,6 +1,5 @@
 ---
-import { Font } from "astro:assets";
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
 import { site, intro, email, links, resume, experience, projects } from "../content";
 import { Icon } from "astro-icon/components";
 
@@ -20,24 +19,12 @@ const personSchema = {
 };
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<Font cssVariable="--font-sans" preload />
-		<Font cssVariable="--font-mono" />
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{site.title}</title>
+<Base title={site.title} footer={`© ${new Date().getFullYear()} ${site.name}`}>
+	<Fragment slot="head">
 		<meta name="description" content={site.description} />
 		<meta name="author" content={site.name} />
 		<link rel="canonical" href={site.url} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-
-		<link rel="icon" href="/favicon.ico" sizes="32x32" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
 
 		<meta property="og:type" content="profile" />
 		<meta property="og:site_name" content={site.name} />
@@ -59,125 +46,104 @@ const personSchema = {
 		<meta name="twitter:image:alt" content={site.ogImageAlt} />
 
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-		<script is:inline>
-			// Apply a saved theme before first paint; with nothing saved, the system setting wins.
-			try {
-				const saved = localStorage.getItem("theme");
-				if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-			} catch {}
-			// Opt in to the scroll reveal (see scripts/reveal.ts) unless the visitor prefers reduced motion.
-			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal-on");
-		</script>
-	</head>
-	<body class="home">
-		<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme" hidden>
-			<Icon class="sun" name="tabler:sun" aria-hidden="true" />
-			<Icon class="moon" name="tabler:moon" aria-hidden="true" />
-		</button>
+	</Fragment>
 
-		<main class="page">
-		<span class="label label-start" aria-hidden="true">owenvey.com</span>
-		<header class="intro">
-			<picture>
-				<source type="image/avif" srcset="/images/headshot-480.avif" />
-				<source type="image/webp" srcset="/images/headshot-480.webp" />
-				<img
-					class="photo"
-					src="/images/headshot-480.jpg"
-					width="160"
-					height="160"
-					alt="Owen smiling, in a cream short-sleeved shirt"
-					fetchpriority="high"
-				/>
-			</picture>
-			<div>
-				<h1>{intro.greeting} <mark>{intro.highlight}</mark>.</h1>
-				<p class="bio">{intro.bio}</p>
-				<ul class="links" role="list">
-					<li>
-						<a class="primary" href={`mailto:${email}`}><Icon name="tabler:mail" aria-hidden="true" />Say hello</a>
-					</li>
-					{
-						links.map((l) => (
-							<li>
-								<a href={l.href} rel="me">
-									<Icon name={l.icon} aria-hidden="true" />
-									{l.label}
-								</a>
-							</li>
-						))
-					}
-					<li>
-						<a href={resume.href} download={resume.filename}>
-							<Icon name="tabler:file-download" aria-hidden="true" />Résumé
-						</a>
-					</li>
-				</ul>
-			</div>
-		</header>
-
-		<section class="section" aria-labelledby="experience">
-			<span class="label label-end" aria-hidden="true">01 / Experience</span>
-			<h2 id="experience" class="reveal"><mark>Experience</mark></h2>
-			<ol class="jobs" role="list">
+	<header class="intro">
+		<picture>
+			<source type="image/avif" srcset="/images/headshot-480.avif" />
+			<source type="image/webp" srcset="/images/headshot-480.webp" />
+			<img
+				class="photo"
+				src="/images/headshot-480.jpg"
+				width="160"
+				height="160"
+				alt="Owen smiling, in a cream short-sleeved shirt"
+				fetchpriority="high"
+			/>
+		</picture>
+		<div>
+			<h1>{intro.greeting} <mark>{intro.highlight}</mark>.</h1>
+			<p class="bio">{intro.bio}</p>
+			<ul class="links" role="list">
+				<li>
+					<a class="primary" href={`mailto:${email}`}><Icon name="tabler:mail" aria-hidden="true" />Say hello</a>
+				</li>
 				{
-					experience.map((job) => (
-						<li class="job reveal">
-							<p class="job-dates">
-								{job.start} – {job.end}
-							</p>
-							<div class="job-body">
-								<span class="logo" style={`--brand: ${job.brand}`}>
-									<img src={job.logo} alt="" width="44" height="44" />
-								</span>
-								<div>
-									<h3>
-										{job.role} <span class="job-at">at {job.company}</span>
-									</h3>
-									<p class="job-summary">{job.summary}</p>
-								</div>
-							</div>
-						</li>
-					))
-				}
-			</ol>
-			<a class="more reveal" href={resume.href} download={resume.filename}>
-				<span>Download full résumé (PDF)</span><Icon name="tabler:arrow-down" aria-hidden="true" />
-			</a>
-		</section>
-
-		<section class="section" aria-labelledby="projects">
-			<span class="label label-end" aria-hidden="true">02 / Projects</span>
-			<h2 id="projects" class="reveal"><mark>Projects</mark></h2>
-			<ul class="projects" role="list">
-				{
-					projects.map((p) => (
-						<li class="reveal">
-							<a class="project" href={p.href}>
-								<span class="shot-frame">
-									<span class="shot">
-										<img src={p.image} alt={p.imageAlt} width="640" height="400" loading="lazy" decoding="async" />
-									</span>
-								</span>
-								<span class="project-text">
-									<span class="project-head">
-										<h3>{p.name}</h3>
-										<Icon name="tabler:arrow-up-right" aria-hidden="true" />
-									</span>
-									<p>{p.description}</p>
-									<span class="tags">{p.tags.join(" · ")}</span>
-								</span>
+					links.map((l) => (
+						<li>
+							<a href={l.href} rel="me">
+								<Icon name={l.icon} aria-hidden="true" />
+								{l.label}
 							</a>
 						</li>
 					))
 				}
+				<li>
+					<a href={resume.href} download={resume.filename}>
+						<Icon name="tabler:file-download" aria-hidden="true" />Résumé
+					</a>
+				</li>
 			</ul>
-		</section>
-		</main>
+		</div>
+	</header>
 
-		<script>
-			import "../scripts/theme-toggle";
-			import "../scripts/reveal";
-		</script>
-	</body>
-</html>
+	<section class="section" aria-labelledby="experience">
+		<h2 id="experience" class="reveal">Experience</h2>
+		<ol class="jobs" role="list">
+			{
+				experience.map((job) => (
+					<li class="job reveal">
+						<p class="job-dates">
+							{job.start} – {job.end}
+						</p>
+						<div class="job-body">
+							<span class="logo" style={`--brand: ${job.brand}; --logo: url(${job.logo})`}>
+								<span class="logo-mark" />
+							</span>
+							<div>
+								<h3>
+									{job.role} <span class="job-at">at {job.company}</span>
+								</h3>
+								<p class="job-summary">{job.summary}</p>
+							</div>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+		<a class="more reveal" href={resume.href} download={resume.filename}>
+			<span>Download full résumé (PDF)</span><Icon name="tabler:arrow-down" aria-hidden="true" />
+		</a>
+	</section>
+
+	<section class="section" aria-labelledby="projects">
+		<h2 id="projects" class="reveal">Projects</h2>
+		<ul class="projects" role="list">
+			{
+				projects.map((p) => (
+					<li class="reveal">
+						<a class="project" href={p.href}>
+							<span class="shot-frame">
+								<span class="shot">
+									<img src={p.image} alt={p.imageAlt} width="640" height="400" loading="lazy" decoding="async" />
+								</span>
+							</span>
+							<div class="project-text">
+								<div class="project-head">
+									<h3>{p.name}</h3>
+									<Icon name="tabler:arrow-up-right" aria-hidden="true" />
+								</div>
+								<p>{p.description}</p>
+								<span class="tags">{p.tags.join(" · ")}</span>
+							</div>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Base>
+
+<script>
+	import "../scripts/reveal";
+</script>
