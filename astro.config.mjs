@@ -14,16 +14,26 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'passthrough' }),
   // Tabler icons, inlined as SVG at build time; sitemap-index.xml for search engines.
   integrations: [icon(), sitemap()],
-  // Nunito, self-hosted at build time. One variable file covers every weight.
+  // Geist and Geist Mono, self-hosted at build time. One variable file each covers every weight.
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Nunito',
-      cssVariable: '--font-nunito',
-      weights: ['200 1000'],
+      name: 'Geist',
+      cssVariable: '--font-sans',
+      weights: ['300 900'],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+    },
+    // Monospace for small "blueprint" labels: dates, tags, section numbers.
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Geist Mono',
+      cssVariable: '--font-mono',
+      weights: ['400 600'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
     },
   ],
 });

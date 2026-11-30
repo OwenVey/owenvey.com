@@ -1,7 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import { site, intro, email, links } from "../content";
+import { site, intro, email, links, resume, experience, projects } from "../content";
 import { Icon } from "astro-icon/components";
 
 const ogImage = new URL(site.ogImage, site.url).href;
@@ -14,6 +14,7 @@ const personSchema = {
 	url: site.url,
 	image: new URL("/images/headshot-960.jpg", site.url).href,
 	jobTitle: site.jobTitle,
+	worksFor: { "@type": "Organization", name: experience[0].company },
 	description: site.description,
 	sameAs: links.map((l) => l.href),
 };
@@ -22,7 +23,8 @@ const personSchema = {
 <!doctype html>
 <html lang="en">
 	<head>
-		<Font cssVariable="--font-nunito" preload />
+		<Font cssVariable="--font-sans" preload />
+		<Font cssVariable="--font-mono" />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{site.title}</title>
@@ -65,13 +67,15 @@ const personSchema = {
 			} catch {}
 		</script>
 	</head>
-	<body>
+	<body class="home">
 		<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme" hidden>
 			<Icon class="sun" name="tabler:sun" aria-hidden="true" />
 			<Icon class="moon" name="tabler:moon" aria-hidden="true" />
 		</button>
 
-		<main class="intro">
+		<main class="page">
+		<span class="label label-start" aria-hidden="true">owenvey.com</span>
+		<header class="intro">
 			<picture>
 				<source type="image/avif" srcset="/images/headshot-480.avif" />
 				<source type="image/webp" srcset="/images/headshot-480.webp" />
@@ -101,32 +105,76 @@ const personSchema = {
 							</li>
 						))
 					}
+					<li>
+						<a href={resume.href} download={resume.filename}>
+							<Icon name="tabler:file-download" aria-hidden="true" />Résumé
+						</a>
+					</li>
 				</ul>
 			</div>
+		</header>
+
+		<section class="section" aria-labelledby="experience">
+			<span class="label label-end" aria-hidden="true">01 / Experience</span>
+			<h2 id="experience" class="reveal"><mark>Experience</mark></h2>
+			<ol class="jobs" role="list">
+				{
+					experience.map((job) => (
+						<li class="job reveal">
+							<p class="job-dates">
+								{job.start} – {job.end}
+							</p>
+							<div class="job-body">
+								<span class="logo" style={`--brand: ${job.brand}`}>
+									<img src={job.logo} alt="" width="44" height="44" />
+								</span>
+								<div>
+									<h3>
+										{job.role} <span class="job-at">at {job.company}</span>
+									</h3>
+									<p class="job-summary">{job.summary}</p>
+								</div>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+			<a class="more reveal" href={resume.href} download={resume.filename}>
+				<span>Download full résumé (PDF)</span><Icon name="tabler:arrow-down" aria-hidden="true" />
+			</a>
+		</section>
+
+		<section class="section" aria-labelledby="projects">
+			<span class="label label-end" aria-hidden="true">02 / Projects</span>
+			<h2 id="projects" class="reveal"><mark>Projects</mark></h2>
+			<ul class="projects" role="list">
+				{
+					projects.map((p) => (
+						<li class="reveal">
+							<a class="project" href={p.href}>
+								<span class="shot-frame">
+									<span class="shot">
+										<img src={p.image} alt={p.imageAlt} width="640" height="400" loading="lazy" decoding="async" />
+									</span>
+								</span>
+								<span class="project-text">
+									<span class="project-head">
+										<h3>{p.name}</h3>
+										<Icon name="tabler:arrow-up-right" aria-hidden="true" />
+									</span>
+									<p>{p.description}</p>
+									<span class="tags">{p.tags.join(" · ")}</span>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
 		</main>
 
 		<script>
-			const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-			if (btn) {
-				const root = document.documentElement;
-				const media = window.matchMedia("(prefers-color-scheme: dark)");
-				const current = () => root.dataset.theme ?? (media.matches ? "dark" : "light");
-				const sync = () => {
-					btn.setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`);
-					btn.dataset.current = current();
-				};
-				btn.hidden = false;
-				sync();
-				media.addEventListener("change", sync);
-				btn.addEventListener("click", () => {
-					const next = current() === "dark" ? "light" : "dark";
-					root.dataset.theme = next;
-					try {
-						localStorage.setItem("theme", next);
-					} catch {}
-					sync();
-				});
-			}
+			import "../scripts/theme-toggle";
 		</script>
 	</body>
 </html>
