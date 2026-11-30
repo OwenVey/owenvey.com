@@ -1,5 +1,4 @@
 // Everything you'll want to edit lives here.
-// Lines marked PLACEHOLDER are stand-ins: swap them for the real thing.
 
 export const site = {
   name: "Owen Vey",
@@ -10,7 +9,7 @@ export const site = {
   ogTitle: "Owen Vey, Front End Developer",
   jobTitle: "Front End Developer",
   url: "https://owenvey.com/",
-  // PLACEHOLDER: meta description for search results and link previews
+  // Meta description for search results and link previews
   description: "Owen Vey is a front end developer who builds fast, simple websites and web apps with clean UX.",
   // Link preview image (1200×630). If your name, bio or photo change, edit scripts/og-image.html
   // and run `pnpm og`.
@@ -23,7 +22,7 @@ export const intro = {
   // The word in `highlight` gets the orange marker underline.
   greeting: "Hi, I'm",
   highlight: "Owen",
-  // PLACEHOLDER: one or two sentences about you
+  // One or two sentences about you
   bio: "Web developer at heart. I build fast, simple interfaces with clean UX, and I sweat the small details that make a site feel effortless to use.",
 };
 
@@ -71,14 +70,14 @@ export const experience = [
 
 // `href` is the live site. `tags` are the main tools, kept to two or three.
 // `image` is a screenshot's path in public/images/projects without the extension: each one is saved as
-// .avif, .webp and .jpg at 320×200 (2× the 160px thumbnail).
+// .avif, .webp and .jpg at 320×200 (2× the 160px thumbnail). It's decorative: the project's link is
+// named by its text, so the screenshot gets no alt text.
 export const projects = [
   {
     name: "Flip 7",
     description: "A real-time multiplayer card game for up to 16 players, with invite links, bots, and spectator mode. No account needed.",
     href: "https://flip7.owenvey.com",
     image: "/images/projects/flip7",
-    imageAlt: "The Flip 7 title above a fan of five cards on green felt",
     tags: ["SolidJS", "Cloudflare", "WebSockets"],
   },
   {
@@ -86,7 +85,6 @@ export const projects = [
     description: "Find your next movie or show with advanced filters, search across categories, and ratings from TMDB and OMDb.",
     href: "https://watchly.owenvey.com",
     image: "/images/projects/watchly",
-    imageAlt: "A grid of movie posters from Watchly's discovery page",
     tags: ["React", "TanStack", "Tailwind"],
   },
   {
@@ -94,7 +92,6 @@ export const projects = [
     description: "Stats, items, and abilities for everything in Palworld.",
     href: "https://palwiz.vercel.app",
     image: "/images/projects/palwiz",
-    imageAlt: "A grid of Pal portraits from Palwiz, each with its stats",
     tags: ["Next.js", "React", "Tailwind"],
   },
 ];

@@ -2,6 +2,16 @@
 # lifetimes are bounded; stale-while-revalidate serves the cached copy while fetching a fresh one.
 # (/_astro/* gets a year, immutable, from the Cloudflare adapter: those names are content-hashed.)
 
+# Security headers for every response. HSTS leaves out includeSubDomains so a subdomain that isn't
+# on HTTPS yet doesn't break; frame-ancestors stops other sites from framing this one.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /images/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
