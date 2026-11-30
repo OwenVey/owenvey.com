@@ -36,7 +36,7 @@ export const experience = [
     logo: "/images/logos/mutual-of-omaha-emblem.svg",
     brand: "#003a70",
     role: "Software Engineer", // PLACEHOLDER: your actual title
-    start: "2024", // PLACEHOLDER: start year
+    start: "2025", // PLACEHOLDER: start year
     end: "Now",
     // PLACEHOLDER: what you work on there
     summary: "Building web experiences for one of the country's best-known insurers.",
@@ -47,7 +47,7 @@ export const experience = [
     brand: "#000000",
     role: "Senior Front End Developer",
     start: "2022",
-    end: "2024", // PLACEHOLDER: confirm end year
+    end: "2025", // PLACEHOLDER: confirm end year
     summary:
       "Built the white-label Nuxt platform behind vans.com, thenorthface.com, and timberland.com. Moved it from Nuxt 2 to Nuxt 3 and set up the A/B testing that added millions in revenue.",
   },
