@@ -33,7 +33,7 @@ const personSchema = {
 		<meta property="og:description" content={site.description} />
 		<meta property="og:url" content={site.url} />
 		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={site.ogImageAlt} />
@@ -124,9 +124,11 @@ const personSchema = {
 					<li class="reveal" style={`--i: ${3 + experience.length + i}`}>
 						<a class="project" href={p.href}>
 							<span class="shot-frame">
-								<span class="shot">
-									<img src={p.image} alt={p.imageAlt} width="640" height="400" loading="lazy" decoding="async" />
-								</span>
+								<picture class="shot">
+									<source type="image/avif" srcset={`${p.image}.avif`} />
+									<source type="image/webp" srcset={`${p.image}.webp`} />
+									<img src={`${p.image}.jpg`} alt={p.imageAlt} width="320" height="200" loading="lazy" decoding="async" />
+								</picture>
 							</span>
 							<div class="project-text">
 								<div class="project-head">

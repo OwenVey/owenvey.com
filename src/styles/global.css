@@ -8,7 +8,10 @@
   --border: light-dark(#e2e2e2, #2e2e2c);
   --border-hover: light-dark(#c8c8c8, #4a4a47);
   --accent: #ff5a1f;
-  --accent-hover: #e94a10;
+  /* a deeper orange for filled buttons, so white text on it passes WCAG AA (4.76:1, hover 5.72:1);
+     the brighter --accent stays for marks and lines, where 3:1 is enough */
+  --accent-fill: #cf410c;
+  --accent-fill-hover: #b93a0a;
   --on-accent: #fff;
   --highlight: light-dark(#ffd2bf, #6b2a12);
   --glow: light-dark(rgb(255 90 31 / 0.11), rgb(255 90 31 / 0.18));
@@ -180,8 +183,8 @@ h1 mark {
 }
 .links a svg { width: 16px; height: 16px; flex: none; }
 .links a:hover { border-color: var(--border-hover); translate: 0 -1px; }
-.links a.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.links a.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.links a.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.links a.primary:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
 
 /* ---------- sections ---------- */
 

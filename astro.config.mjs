@@ -8,6 +8,8 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://owenvey.com',
+  // Inline the (small) stylesheet into each page, saving a render-blocking request.
+  build: { inlineStylesheets: 'always' },
   // Fully static site: no sessions (avoids a KV binding) and no runtime image
   // transforms (avoids an Images binding). The headshot is pre-optimized in public/images.
   session: false,

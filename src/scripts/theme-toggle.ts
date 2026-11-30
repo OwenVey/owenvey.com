@@ -1,5 +1,6 @@
 // Light/dark toggle. With nothing saved, the system setting wins; a click saves the choice.
 // Where the browser supports view transitions, the new theme spreads out in a circle from the button.
+// The browser UI color (theme-color) follows the page, including a theme pinned against the system's.
 const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
 
 if (btn) {
@@ -7,10 +8,14 @@ if (btn) {
 	const media = window.matchMedia("(prefers-color-scheme: dark)");
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 	const current = () => root.dataset.theme ?? (media.matches ? "dark" : "light");
+	const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
 	const sync = () => {
 		btn.setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`);
 		btn.dataset.current = current();
+		// Both tags (light and dark media) get the page's actual background, so a pinned theme wins.
+		const bg = getComputedStyle(document.body).backgroundColor;
+		themeColors.forEach((meta) => (meta.content = bg));
 	};
 
 	const apply = (next: string) => {

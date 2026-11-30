@@ -10,7 +10,7 @@ export const site = {
   // PLACEHOLDER: meta description for search results and link previews
   description: "Owen Vey is a front end developer who builds fast, simple websites and web apps with clean UX.",
   // Link preview image (1200×630). Regenerate it if your name, bio or photo change.
-  ogImage: "/og.png",
+  ogImage: "/og.jpg",
   ogImageAlt: "Owen Vey, front end developer building fast, simple websites and web apps.",
 };
 
@@ -64,13 +64,14 @@ export const experience = [
 ];
 
 // `href` is the live site. `tags` are the main tools, kept to two or three.
-// `image` is a screenshot in public/images/projects, about 640px wide.
+// `image` is a screenshot's path in public/images/projects without the extension: each one is saved as
+// .avif, .webp and .jpg at 320×200 (2× the 160px thumbnail).
 export const projects = [
   {
     name: "Flip 7",
     description: "A real-time multiplayer card game for up to 16 players, with invite links, bots, and spectator mode. No account needed.",
     href: "https://flip7.owenvey.com",
-    image: "/images/projects/flip7.jpg",
+    image: "/images/projects/flip7",
     imageAlt: "The Flip 7 title above a fan of five cards on green felt",
     tags: ["SolidJS", "Cloudflare", "WebSockets"],
   },
@@ -78,7 +79,7 @@ export const projects = [
     name: "Watchly",
     description: "Find your next movie or show with advanced filters, search across categories, and ratings from TMDB and OMDb.",
     href: "https://watchly.owenvey.com",
-    image: "/images/projects/watchly.jpg",
+    image: "/images/projects/watchly",
     imageAlt: "A grid of movie posters from Watchly's discovery page",
     tags: ["React", "TanStack", "Tailwind"],
   },
@@ -86,7 +87,7 @@ export const projects = [
     name: "Palwiz",
     description: "Stats, items, and abilities for everything in Palworld.",
     href: "https://palwiz.vercel.app",
-    image: "/images/projects/palwiz.jpg",
+    image: "/images/projects/palwiz",
     imageAlt: "A grid of Pal portraits from Palwiz, each with its stats",
     tags: ["Next.js", "React", "Tailwind"],
   },
