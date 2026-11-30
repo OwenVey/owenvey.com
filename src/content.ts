@@ -5,11 +5,15 @@ export const site = {
   name: "Owen Vey",
   // Shown in the browser tab and as the search result headline
   title: "Owen Vey — Front End Developer",
+  // Headline under link previews. No " — " here: iMessage drops the part that matches the site
+  // name around a separator, which left the bubble saying only "Front End Developer".
+  ogTitle: "Owen Vey, Front End Developer",
   jobTitle: "Front End Developer",
   url: "https://owenvey.com/",
   // PLACEHOLDER: meta description for search results and link previews
   description: "Owen Vey is a front end developer who builds fast, simple websites and web apps with clean UX.",
-  // Link preview image (1200×630). Regenerate it if your name, bio or photo change.
+  // Link preview image (1200×630). If your name, bio or photo change, edit scripts/og-image.html
+  // and run `pnpm og`.
   // Keep it under about 300 KB, or WhatsApp won't show it.
   ogImage: "/og.jpg",
   ogImageAlt: "Owen Vey, front end developer building fast, simple websites and web apps.",
