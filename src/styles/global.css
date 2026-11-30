@@ -186,7 +186,12 @@ h1 mark {
 /* ---------- sections ---------- */
 
 .section { position: relative; margin-top: var(--gap); }
-.section h2 { margin: 0 0 32px var(--content); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+/* section headings sit flush left, marked with the same highlighter stroke as the name in the intro */
+.section h2 {
+  width: fit-content; margin: 0 0 36px;
+  font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  background: linear-gradient(transparent 52%, var(--highlight) 52% 84%, transparent 84%);
+}
 .section h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
 
 /* experience: dates | timeline rail | logo + text */
@@ -279,22 +284,22 @@ body.is-404 {
 
 /* ---------- motion ---------- */
 
-/* the intro rises in on load; sections rise in as they scroll into view */
+/* everything rises in on load, one after another: the intro first, then each .reveal block in
+   page order, numbered with --i in the markup */
 @keyframes rise { from { opacity: 0; translate: 0 16px; } }
 @keyframes fade-in { from { opacity: 0; } }
 /* the guide lines draft themselves on load: verticals downward, rules outward from the middle */
 @keyframes draw-y { from { clip-path: inset(0 0 100% 0); } }
 @keyframes draw-x { from { clip-path: inset(0 50%); } }
 .intro > picture, .intro > .tile, .intro h1, .intro .bio, .intro .links {
-  animation: rise 800ms 200ms var(--ease) both;
+  animation: rise 650ms 120ms var(--ease) both;
 }
-.intro h1 { animation-delay: 280ms; }
-.intro .bio { animation-delay: 360ms; }
-.intro .links { animation-delay: 440ms; }
-.reveal-on .reveal:not(.in) { opacity: 0; }
-.reveal-on .reveal.in { animation: rise 800ms var(--reveal-delay, 0ms) var(--ease) both; }
-.reveal-on .jobs:not(.in)::before { clip-path: inset(0 0 100% 0); }
-.reveal-on .jobs.in::before { animation: draw-y 1.2s var(--reveal-delay, 0ms) var(--ease) both; }
+.intro h1 { animation-delay: 180ms; }
+.intro .bio { animation-delay: 240ms; }
+.intro .links { animation-delay: 300ms; }
+.reveal { animation: rise 650ms calc(360ms + var(--i, 0) * 50ms) var(--ease) both; }
+/* the experience timeline draws itself down alongside its first job */
+.jobs::before { animation: draw-y 1s calc(360ms + 50ms) var(--ease) both; }
 
 /* ---------- small screens: one column; the meta column folds above its content ---------- */
 
@@ -305,7 +310,6 @@ body.is-404 {
   .photo { width: 128px; height: 128px; }
   .intro > picture::before { inset: -100px; }
   .tile { font-size: 2.75rem; }
-  .section h2 { margin-left: 0; }
   .jobs { padding-left: 28px; }
   .jobs::before { left: 5px; }
   .job { grid-template-columns: minmax(0, 1fr); gap: 6px; }

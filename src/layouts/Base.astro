@@ -41,8 +41,6 @@ const { title = site.name, noindex = false, bodyClass, label, footer } = Astro.p
 				const saved = localStorage.getItem("theme");
 				if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
 			} catch {}
-			// Opt in to the scroll reveal (see scripts/reveal.ts) unless the visitor prefers reduced motion.
-			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal-on");
 		</script>
 	</head>
 	<body class={bodyClass}>
