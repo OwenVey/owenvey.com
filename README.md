@@ -65,5 +65,5 @@ outside it:
 - **Caching.** `/_astro/*` files have content-hashed names and are cached for a year. The rules in
   `public/_headers` cover the rest. Images are cached for a week, so a replaced image can take up
   to a week to reach returning visitors. Rename the file if it needs to show up right away.
-- **Accessibility.** Filled buttons use `--accent-fill` rather than `--accent`, so white text on
-  them meets WCAG AA contrast. All motion is turned off under `prefers-reduced-motion`.
+- **Accessibility.** All motion is turned off under `prefers-reduced-motion`. White text on the
+  orange `--accent` is 3.1:1, below WCAG AA for body-size text, a deliberate trade for the brighter color.

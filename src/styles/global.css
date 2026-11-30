@@ -8,11 +8,17 @@
   --border: light-dark(#e2e2e2, #2e2e2c);
   --border-hover: light-dark(#c8c8c8, #4a4a47);
   --accent: #ff5a1f;
-  /* a deeper orange for filled buttons, so white text on it passes WCAG AA (4.76:1, hover 5.72:1);
-     the brighter --accent stays for marks and lines, where 3:1 is enough */
-  --accent-fill: #cf410c;
-  --accent-fill-hover: #b93a0a;
+  --accent-hover: #e94a10;
   --on-accent: #fff;
+  /* raised buttons: a face that's lighter at the top, a rim (the border) lit at the top and darker
+     at the bottom, and a small shadow under them */
+  --btn-top: light-dark(#fff, #1d1d1c);
+  --btn-bottom: light-dark(#f3f3f2, #151514);
+  --btn-rim-top: light-dark(#e8e8e6, #383836);
+  --btn-rim-bottom: light-dark(#cdcdcb, #222221);
+  --btn-rim-top-hover: light-dark(#d4d4d2, #4a4a47);
+  --btn-rim-bottom-hover: light-dark(#b9b9b7, #2c2c2a);
+  --btn-lift: light-dark(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.5));
   --highlight: light-dark(#ffd2bf, #6b2a12);
   --glow: light-dark(rgb(255 90 31 / 0.11), rgb(255 90 31 / 0.18));
   --guide: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.08));
@@ -112,12 +118,10 @@ body::before {
   position: absolute; z-index: 1;
   top: var(--toggle-top, calc((var(--rule-top) - var(--pad-top)) / 2 - 20px)); right: calc(-1 * var(--edge) + 16px);
   display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  border: 1.5px solid var(--border); border-radius: var(--r-sm);
-  background: var(--bg); color: var(--text); cursor: pointer;
-  transition: border-color 150ms var(--ease), translate 150ms var(--ease);
+  border-radius: var(--r-sm); cursor: pointer;
   animation: fade-in 600ms 500ms var(--ease) both;
 }
-.toggle:hover { border-color: var(--border-hover); translate: 0 -1px; }
+.toggle:hover { translate: 0 -1px; }
 .toggle[hidden] { display: none; }
 .toggle svg { width: 18px; height: 18px; }
 .toggle .moon { display: none; }
@@ -177,14 +181,46 @@ h1 mark {
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .links a {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
-  border: 1.5px solid var(--border); border-radius: var(--r-sm); background: var(--bg);
+  border-radius: var(--r-sm);
   font-size: 0.9375rem; font-weight: 600; color: var(--text); text-decoration: none;
-  transition: border-color 150ms var(--ease), background-color 150ms var(--ease), translate 150ms var(--ease);
 }
 .links a svg { width: 16px; height: 16px; flex: none; }
-.links a:hover { border-color: var(--border-hover); translate: 0 -1px; }
-.links a.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
-.links a.primary:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
+.links a:hover { translate: 0 -1px; }
+
+/* the raised button surface, shared by the links row and the theme toggle. The border is
+   transparent and painted by a second gradient, so the rim itself catches the light: no separate
+   highlight line inside it. Pressing sinks the button flat: the lift becomes an inner shadow. */
+.links a, .toggle {
+  --face-top: var(--btn-top); --face-bottom: var(--btn-bottom);
+  --rim-top: var(--btn-rim-top); --rim-bottom: var(--btn-rim-bottom);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--face-top), var(--face-bottom)) padding-box,
+    linear-gradient(var(--rim-top), var(--rim-bottom)) border-box;
+  box-shadow: 0 1px 2px var(--btn-lift), inset 0 0 0 transparent;
+  transition: translate 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.links a:hover, .toggle:hover { --rim-top: var(--btn-rim-top-hover); --rim-bottom: var(--btn-rim-bottom-hover); }
+.links a:active, .toggle:active {
+  translate: 0 0; transition-duration: 60ms;
+  box-shadow: 0 0 0 transparent, inset 0 1px 2px rgb(0 0 0 / 0.1);
+}
+/* primary: an orange face with a sheen toward the top, a bright rim fading to a deep one, and a
+   warm glow beneath */
+.links a.primary {
+  --face-top: #ff7642; --face-bottom: var(--accent);
+  --rim-top: #ff9a72; --rim-bottom: #d9440f;
+  color: var(--on-accent);
+  text-shadow: 0 1px 1px rgb(120 30 0 / 0.25);
+  box-shadow: 0 1px 2px rgb(160 40 0 / 0.25), 0 3px 8px -2px rgb(255 90 31 / 0.45), inset 0 0 0 transparent;
+}
+.links a.primary:hover {
+  --face-top: #f86a35; --face-bottom: var(--accent-hover);
+  --rim-top: #ff8a5c; --rim-bottom: #c43d0c;
+}
+.links a.primary:active {
+  box-shadow: 0 0 0 transparent, 0 0 0 transparent, inset 0 1px 3px rgb(120 30 0 / 0.3);
+}
 
 /* ---------- sections ---------- */
 
