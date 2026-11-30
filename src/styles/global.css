@@ -46,13 +46,20 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
+html {
+  -webkit-tap-highlight-color: transparent; /* no gray flash on tap; the buttons have their own press state */
+  -webkit-text-size-adjust: 100%;
+}
+a, button { touch-action: manipulation; }
+button, .links a { user-select: none; -webkit-user-select: none; }
 body {
   --pad-top: clamp(64px, 14vh, 140px); --pad-bottom: 96px; --gap: 112px; --edge: 24px;
   --rule-top: calc(-0.4 * var(--pad-top));
   position: relative;
   margin: 0;
   min-height: 100dvh;
-  padding: var(--pad-top) 24px var(--pad-bottom);
+  /* the page draws under the notch in landscape (viewport-fit=cover), so keep content out of it */
+  padding: var(--pad-top) max(24px, env(safe-area-inset-right)) var(--pad-bottom) max(24px, env(safe-area-inset-left));
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -61,9 +68,10 @@ body {
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { background: var(--highlight); color: var(--text); }
 
-/* background: a fine grain texture across the whole page */
+/* background: a fine grain texture across the whole page. Absolute, not fixed: iOS Safari tints its
+   status bar and toolbar with the color of a fixed element touching the screen edge. */
 body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-color: var(--grain-color);
   mask: var(--grain) 0 0 / 160px 160px repeat;
 }
@@ -120,10 +128,9 @@ body::before {
   position: absolute; z-index: 1;
   top: var(--toggle-top, calc((var(--rule-top) - var(--pad-top)) / 2 - 20px)); right: calc(-1 * var(--edge) + 16px);
   display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  border-radius: var(--r-sm); cursor: pointer;
+  border-radius: var(--r-sm); cursor: pointer; color: var(--text);
   animation: fade-in 600ms 500ms var(--ease) both;
 }
-.toggle:hover { translate: 0 -1px; }
 .toggle[hidden] { display: none; }
 .toggle svg { width: 18px; height: 18px; }
 .toggle .moon { display: none; }
@@ -151,7 +158,7 @@ body::before {
 }
 
 /* a soft warm halo behind the headshot */
-.intro > picture { position: relative; display: block; }
+.intro > picture { position: relative; display: block; justify-self: start; }
 .intro > picture::before {
   content: ""; position: absolute; inset: -130px; z-index: -1; pointer-events: none;
   background: radial-gradient(circle closest-side, var(--glow), transparent);
@@ -187,7 +194,6 @@ h1 mark {
   font-size: 0.9375rem; font-weight: 600; color: var(--text); text-decoration: none;
 }
 .links a svg { width: 16px; height: 16px; flex: none; }
-.links a:hover { translate: 0 -1px; }
 
 /* the raised button surface, shared by the links row and the theme toggle. The border is
    transparent and painted by a second gradient, so the rim itself catches the light: no separate
@@ -202,7 +208,6 @@ h1 mark {
   box-shadow: 0 1px 2px var(--btn-lift), inset 0 0 0 transparent;
   transition: translate 150ms var(--ease), box-shadow 150ms var(--ease);
 }
-.links a:hover, .toggle:hover { --rim-top: var(--btn-rim-top-hover); --rim-bottom: var(--btn-rim-bottom-hover); }
 .links a:active, .toggle:active {
   translate: 0 0; transition-duration: 60ms;
   box-shadow: 0 0 0 transparent, inset 0 1px 2px rgb(0 0 0 / 0.1);
@@ -215,10 +220,6 @@ h1 mark {
   color: var(--on-accent);
   text-shadow: 0 1px 1px rgb(120 30 0 / 0.25);
   box-shadow: 0 1px 2px rgb(160 40 0 / 0.25), 0 3px 8px -2px rgb(255 90 31 / 0.45), inset 0 0 0 transparent;
-}
-.links a.primary:hover {
-  --face-top: #f86a35; --face-bottom: var(--accent-hover);
-  --rim-top: #ff8a5c; --rim-bottom: #c43d0c;
 }
 .links a.primary:active {
   box-shadow: 0 0 0 transparent, 0 0 0 transparent, inset 0 1px 3px rgb(120 30 0 / 0.3);
@@ -273,9 +274,8 @@ h1 mark {
     linear-gradient(var(--border-hover), var(--border-hover)) left bottom / 100% 2px no-repeat;
   transition: background-size 350ms var(--ease);
 }
-.more:hover span, .more:focus-visible span { background-size: 100% 2px, 100% 2px; }
+.more:focus-visible span { background-size: 100% 2px, 100% 2px; }
 .more svg { width: 16px; height: 16px; transition: translate 150ms var(--ease); }
-.more:hover svg { translate: 0 2px; }
 
 /* projects: thumbnail in the meta column, text on the content edge; the whole row is the link */
 .projects { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--row-gap); }
@@ -309,8 +309,22 @@ h1 mark {
 .project p { margin: 0; max-width: 60ch; color: var(--muted); line-height: 1.55; text-wrap: pretty; }
 .tags { margin-top: 4px; }
 /* hover: orange marks the target, same as the résumé link */
-.project:is(:hover, :focus-visible) .shot-frame::before { inset: -4px; --c: var(--accent); }
-.project:hover .project-head svg { color: var(--accent); translate: 2px -2px; }
+.project:is(:focus-visible, :active) .shot-frame::before { inset: -4px; --c: var(--accent); }
+
+/* hover styles only for a real mouse: on touch, a tap leaves :hover stuck on until the next tap
+   elsewhere. Touch gets the :active press states instead. */
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover, .toggle:hover { --rim-top: var(--btn-rim-top-hover); --rim-bottom: var(--btn-rim-bottom-hover); }
+  .links a:hover:not(:active), .toggle:hover:not(:active) { translate: 0 -1px; }
+  .links a.primary:hover {
+    --face-top: #f86a35; --face-bottom: var(--accent-hover);
+    --rim-top: #ff8a5c; --rim-bottom: #c43d0c;
+  }
+  .more:hover span { background-size: 100% 2px, 100% 2px; }
+  .more:hover svg { translate: 0 2px; }
+  .project:hover .shot-frame::before { inset: -4px; --c: var(--accent); }
+  .project:hover .project-head svg { color: var(--accent); translate: 2px -2px; }
+}
 
 /* ---------- 404: the same frame, centered on screen, with one cell holding the message ---------- */
 
