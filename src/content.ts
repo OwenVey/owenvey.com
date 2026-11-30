@@ -4,14 +4,14 @@
 export const site = {
   name: "Owen Vey",
   // Shown in the browser tab and as the search result headline
-  title: "Owen Vey — Software Engineer",
-  jobTitle: "Software Engineer",
+  title: "Owen Vey — Front End Developer",
+  jobTitle: "Front End Developer",
   url: "https://owenvey.com/",
   // PLACEHOLDER: meta description for search results and link previews
-  description: "Owen Vey is a software engineer who builds fast, simple websites and web apps with clean UX.",
+  description: "Owen Vey is a front end developer who builds fast, simple websites and web apps with clean UX.",
   // Link preview image (1200×630). Regenerate it if your name, bio or photo change.
   ogImage: "/og.png",
-  ogImageAlt: "Owen Vey, software engineer building fast, simple websites and web apps.",
+  ogImageAlt: "Owen Vey, front end developer building fast, simple websites and web apps.",
 };
 
 export const intro = {
@@ -35,11 +35,11 @@ export const experience = [
     company: "Mutual of Omaha",
     logo: "/images/logos/mutual-of-omaha-emblem.svg",
     brand: "#003a70",
-    role: "Software Engineer", // PLACEHOLDER: your actual title
-    start: "2025", // PLACEHOLDER: start year
+    role: "Front End Developer",
+    start: "2025",
     end: "Now",
-    // PLACEHOLDER: what you work on there
-    summary: "Building web experiences for one of the country's best-known insurers.",
+    summary:
+      "Leading the modernization of six Vue 3 apps with Pinia Colada, Tailwind, and OpenAPI-generated clients, and building tools that give brokers and underwriters one fast place to work.",
   },
   {
     company: "VF Corporation",
@@ -47,9 +47,9 @@ export const experience = [
     brand: "#000000",
     role: "Senior Front End Developer",
     start: "2022",
-    end: "2025", // PLACEHOLDER: confirm end year
+    end: "2025",
     summary:
-      "Built the white-label Nuxt platform behind vans.com, thenorthface.com, and timberland.com. Moved it from Nuxt 2 to Nuxt 3 and set up the A/B testing that added millions in revenue.",
+      "Built the shared Nuxt platform behind vans.com and thenorthface.com, migrated it from Nuxt 2 to Nuxt 3, and fixed its accessibility audit findings. My A/B tests helped add millions in revenue.",
   },
   {
     company: "Kohl's",
@@ -59,7 +59,7 @@ export const experience = [
     start: "2018",
     end: "2022",
     summary:
-      "Built a Vue component library, a tool that cut call times for credit agents, and automation apps that saved $15M in labor. Cut deploy times by 60%.",
+      "Built a workflow automation platform with a visual editor that saved $15M in labor, a shared Vue component library, and an app that cut call times for credit agents. Cut deploy times by 60%.",
   },
 ];
 
@@ -68,7 +68,7 @@ export const experience = [
 export const projects = [
   {
     name: "Flip 7",
-    description: "A real-time multiplayer card game for up to 16 players. Share a link and start playing, no account needed.",
+    description: "A real-time multiplayer card game for up to 16 players, with invite links, bots, and spectator mode. No account needed.",
     href: "https://flip7.owenvey.com",
     image: "/images/projects/flip7.jpg",
     imageAlt: "The Flip 7 title above a fan of five cards on green felt",
@@ -76,7 +76,7 @@ export const projects = [
   },
   {
     name: "Watchly",
-    description: "Find your next movie or show, with deep filters for genre, rating, runtime, and where to stream it.",
+    description: "Find your next movie or show with advanced filters, search across categories, and ratings from TMDB and OMDb.",
     href: "https://watchly.owenvey.com",
     image: "/images/projects/watchly.jpg",
     imageAlt: "A grid of movie posters from Watchly's discovery page",
