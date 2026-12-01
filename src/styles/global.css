@@ -121,7 +121,7 @@ body::before {
   animation: fade-in 600ms 500ms var(--ease) both;
 }
 .label-start { top: calc(var(--rule-top) + 10px); }
-.label-foot { top: calc(100% + 0.5 * var(--pad-bottom) + 10px); }
+.label-foot { top: calc(100% + 0.75 * var(--pad-bottom)); translate: 0 -50%; }
 
 /* theme toggle: centered in the top cell, between the top of the page and the top rule */
 .toggle {
