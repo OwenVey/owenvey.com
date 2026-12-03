@@ -87,7 +87,7 @@ body::before {
   top: calc(-1 * var(--pad-top)); bottom: calc(-1 * var(--pad-bottom));
   left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge));
   border-inline: 1px solid var(--guide);
-  animation: draw-y 1.2s var(--ease) both;
+  animation: draw-y 600ms var(--ease) both;
 }
 .page::after, .section::before, .section:last-child::after, .is-404 .intro::after {
   /* where the vertical guides sit, measured from this rule's own edges */
@@ -101,7 +101,7 @@ body::before {
     linear-gradient(var(--cross), var(--cross)) right calc(var(--at) - 6px) center / 13px 1.5px,
     linear-gradient(var(--guide), var(--guide)) center / 100% 1px;
   background-repeat: no-repeat;
-  animation: draw-x 0.9s var(--ease) both;
+  animation: draw-x 450ms var(--ease) both;
 }
 .page::after { top: var(--rule-top); }
 .section::before { top: calc(-0.5 * var(--gap)); }
@@ -118,7 +118,7 @@ body::before {
 .label {
   position: absolute; z-index: 1; margin: 0; left: calc(-1 * var(--edge) + 16px);
   white-space: nowrap; pointer-events: none;
-  animation: fade-in 600ms 500ms var(--ease) both;
+  animation: fade-in 250ms 200ms var(--ease) both;
 }
 .label-start { top: calc(var(--rule-top) + 10px); }
 .label-foot { top: calc(100% + 0.75 * var(--pad-bottom)); translate: 0 -50%; }
@@ -129,7 +129,7 @@ body::before {
   top: var(--toggle-top, calc((var(--rule-top) - var(--pad-top)) / 2 - 20px)); right: calc(-1 * var(--edge) + 16px);
   display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
   border-radius: var(--r-sm); cursor: pointer; color: var(--text);
-  animation: fade-in 600ms 500ms var(--ease) both;
+  animation: fade-in 220ms ease-out both;
 }
 .toggle[hidden] { display: none; }
 .toggle svg { width: 18px; height: 18px; }
@@ -359,14 +359,14 @@ body.is-404 {
 @keyframes draw-y { from { clip-path: inset(0 0 100% 0); } }
 @keyframes draw-x { from { clip-path: inset(0 50%); } }
 .intro > picture, .intro > .tile, .intro h1, .intro .bio, .intro .links {
-  animation: rise 650ms 120ms var(--ease) both;
+  animation: rise 250ms 40ms var(--ease) both;
 }
-.intro h1 { animation-delay: 180ms; }
-.intro .bio { animation-delay: 240ms; }
-.intro .links { animation-delay: 300ms; }
-.reveal { animation: rise 650ms calc(360ms + var(--i, 0) * 50ms) var(--ease) both; }
+.intro h1 { animation-delay: 75ms; }
+.intro .bio { animation-delay: 110ms; }
+.intro .links { animation-delay: 145ms; }
+.reveal { animation: rise 250ms calc(180ms + var(--i, 0) * 30ms) var(--ease) both; }
 /* the experience timeline draws itself down alongside its first entry */
-.jobs::before, .jobs::after { animation: draw-y 1s calc(360ms + 50ms) var(--ease) both; }
+.jobs::before, .jobs::after { animation: draw-y 500ms 210ms var(--ease) both; }
 
 /* ---------- small screens: one column; the meta column folds above its content ---------- */
 

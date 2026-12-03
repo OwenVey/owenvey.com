@@ -26,8 +26,8 @@ if (btn) {
 		sync();
 	};
 
-	btn.hidden = false;
 	sync();
+	btn.hidden = false;
 	media.addEventListener("change", sync);
 
 	btn.addEventListener("click", () => {
