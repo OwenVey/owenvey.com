@@ -32,6 +32,17 @@ export const email = "owen.vey@gmail.com";
 // Set the PDF's title and author when exporting it, because Google shows them in search results.
 export const resume = { href: "/resume.pdf", filename: "Owen Vey Resume.pdf" };
 
+export const education = {
+  school: "UW–Platteville",
+  degree: "B.S. in Software Engineering",
+  logo: "/images/logos/uw-platteville.svg",
+  brand: "#F37424",
+  start: "2015",
+  end: "2019",
+  summary:
+    "Studied data structures, algorithms, and software design. In my project courses, I took software from an initial design through implementation and testing.",
+};
+
 // Newest first. `summary` is one or two sentences: what you built and what it changed.
 // `logo` is a single-color SVG in public/images/logos, used as a mask and tinted with CSS: `brand`-colored
 // on a white tile in light mode, white on a `brand`-colored tile in dark mode.
@@ -44,7 +55,7 @@ export const experience = [
     start: "2025",
     end: "Now",
     summary:
-      "Leading the modernization of six Vue 3 apps with Pinia Colada, Tailwind, and OpenAPI-generated clients, and building tools that give brokers and underwriters one fast place to work.",
+      "Building tools that give brokers and underwriters one place to do work that used to be spread across older systems and notes. I also lead updates to several Vue apps, adding data caching and making their styles consistent with our design system.",
   },
   {
     company: "VF Corporation",
@@ -54,7 +65,7 @@ export const experience = [
     start: "2022",
     end: "2025",
     summary:
-      "Built the shared Nuxt platform behind vans.com and thenorthface.com, migrated it from Nuxt 2 to Nuxt 3, and fixed its accessibility audit findings. My A/B tests helped add millions in revenue.",
+      "Worked on the shared web platform for Vans and The North Face, moved it from Nuxt 2 to Nuxt 3, and fixed issues with keyboard navigation and screen readers. The A/B tests I built helped bring in millions in additional revenue.",
   },
   {
     company: "Kohl's",
@@ -64,7 +75,7 @@ export const experience = [
     start: "2018",
     end: "2022",
     summary:
-      "Built a workflow automation platform with a visual editor that saved $15M in labor, a shared Vue component library, and an app that cut call times for credit agents. Cut deploy times by 60%.",
+      "Built a workflow editor and scheduler that replaced manual steps and saved $15 million in labor costs. I also built a shared Vue component library, made customer records easier for credit agents to find, and cut deployment times by 60%.",
   },
 ];
 

@@ -39,7 +39,7 @@
   --content: calc(var(--col) + var(--gutter));
   --r-sm: 8px;
   --r-lg: 14px;
-  --row-gap: 36px;
+  --row-gap: 28px;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -230,28 +230,40 @@ h1 mark {
 .section { position: relative; margin-top: var(--gap); }
 /* section headings sit flush left, marked with the same highlighter stroke as the name in the intro */
 .section h2 {
-  width: fit-content; margin: 0 0 36px;
+  width: fit-content; margin: 0 0 32px;
   font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
   background: linear-gradient(transparent 52%, var(--highlight) 52% 84%, transparent 84%);
 }
 .section h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
 
 /* experience: dates | timeline rail | logo + text */
-.jobs { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--row-gap); }
-.jobs::before {
-  content: ""; position: absolute; left: calc(var(--col) + var(--gutter) / 2 - 1px); top: 10px; bottom: 10px; width: 2px;
-  background: linear-gradient(var(--accent), var(--border) 45%);
+.jobs {
+  --marker-center: 14px;
+  isolation: isolate;
+  position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--row-gap);
+}
+.jobs::before, .jobs::after {
+  content: ""; position: absolute; z-index: -1; left: calc(var(--col) + var(--gutter) / 2 - 1px); width: 2px;
+  /* The grid area ends before the gap. Extend through it to the marker. */
+  top: var(--marker-center); bottom: calc(-1 * (var(--row-gap) + var(--marker-center)));
   border-radius: 2px;
 }
+.jobs::before { grid-row-end: var(--timeline-last-row); background: var(--border); }
+.jobs::after { grid-row-end: 2; background: linear-gradient(var(--accent), var(--border)); }
 .job { position: relative; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: var(--gutter); }
 .job::before {
-  content: ""; position: absolute; left: calc(var(--col) + var(--gutter) / 2 - 6px); top: 8px;
+  content: ""; position: absolute; left: calc(var(--col) + var(--gutter) / 2 - 6px); top: calc(var(--marker-center) - 6px);
   width: 12px; height: 12px; border-radius: 50%;
   background: var(--bg); box-shadow: inset 0 0 0 2px var(--border-hover);
 }
 .job:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--highlight); }
-.job-dates { margin: 3px 0 0; text-align: right; }
+.job-dates {
+  /* Center the visible numerals, which sit slightly above the middle of the line box. */
+  margin: calc(var(--marker-center) - 0.5lh + 0.5px) 0 0;
+  text-align: right;
+}
 .job-body { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; }
+.job-body h3 { margin-block-start: calc(var(--marker-center) - 0.5lh + 0.5px); }
 /* the company's logo, tinted with CSS: brand color on white in light mode, white on the brand color in dark */
 .logo {
   display: grid; width: 44px; height: 44px; padding: 7px; border-radius: var(--r-sm);
@@ -353,8 +365,8 @@ body.is-404 {
 .intro .bio { animation-delay: 240ms; }
 .intro .links { animation-delay: 300ms; }
 .reveal { animation: rise 650ms calc(360ms + var(--i, 0) * 50ms) var(--ease) both; }
-/* the experience timeline draws itself down alongside its first job */
-.jobs::before { animation: draw-y 1s calc(360ms + 50ms) var(--ease) both; }
+/* the experience timeline draws itself down alongside its first entry */
+.jobs::before, .jobs::after { animation: draw-y 1s calc(360ms + 50ms) var(--ease) both; }
 
 /* ---------- small screens: one column; the meta column folds above its content ---------- */
 
@@ -365,11 +377,12 @@ body.is-404 {
   .photo { width: 128px; height: 128px; }
   .intro > picture::before { inset: -100px; }
   .tile { font-size: 2.75rem; }
-  .jobs { padding-left: 28px; }
-  .jobs::before { left: 5px; }
+  .jobs { --marker-center: 10px; padding-left: 28px; }
+  .jobs::before, .jobs::after { left: 5px; }
   .job { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .job::before { left: -28px; top: 4px; }
-  .job-dates { margin: 0; text-align: left; }
+  .job::before { left: -28px; }
+  .job-dates { text-align: left; }
+  .job-body h3 { margin-block-start: 0; }
   .more { margin-left: 28px; }
   .project { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; }
 }

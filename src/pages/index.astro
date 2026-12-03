@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, intro, email, links, resume, experience, projects } from "../content";
+import { site, intro, email, links, resume, education, experience, projects } from "../content";
 import { Icon } from "astro-icon/components";
 
 const ogImage = new URL(site.ogImage, site.url).href;
+const timeline = [...experience, education];
 
 // Tells search engines who this site is about (and which profiles are yours).
 const personSchema = {
@@ -89,39 +90,41 @@ const personSchema = {
 
 	<section class="section" aria-labelledby="experience">
 		<h2 id="experience" class="reveal" style="--i: 0">Experience</h2>
-		<ol class="jobs" role="list">
+		<ol class="jobs" role="list" style={`--timeline-last-row: ${timeline.length}`}>
 			{
-				experience.map((job, i) => (
+				timeline.map((entry, i) => (
 					<li class="job reveal" style={`--i: ${1 + i}`}>
 						<p class="job-dates">
-							{job.start} – {job.end}
+							{entry.start} – {entry.end}
 						</p>
 						<div class="job-body">
-							<span class="logo" style={`--brand: ${job.brand}; --logo: url(${job.logo})`}>
+							<span class="logo" style={`--brand: ${entry.brand}; --logo: url(${entry.logo})`}>
 								<span class="logo-mark" />
 							</span>
 							<div>
-								<h3>
-									{job.role} <span class="job-at">at {job.company}</span>
-								</h3>
-								<p class="job-summary">{job.summary}</p>
+								{"school" in entry ? (
+									<h3>{entry.degree} <span class="job-at">at {entry.school}</span></h3>
+								) : (
+									<h3>{entry.role} <span class="job-at">at {entry.company}</span></h3>
+								)}
+								<p class="job-summary">{entry.summary}</p>
 							</div>
 						</div>
 					</li>
 				))
 			}
 		</ol>
-		<a class="more reveal" style={`--i: ${1 + experience.length}`} href={resume.href} download={resume.filename}>
+		<a class="more reveal" style={`--i: ${1 + timeline.length}`} href={resume.href} download={resume.filename}>
 			<span>Download full résumé (PDF)</span><Icon name="tabler:arrow-down" aria-hidden="true" />
 		</a>
 	</section>
 
 	<section class="section" aria-labelledby="projects">
-		<h2 id="projects" class="reveal" style={`--i: ${2 + experience.length}`}>Projects</h2>
+		<h2 id="projects" class="reveal" style={`--i: ${2 + timeline.length}`}>Projects</h2>
 		<ul class="projects" role="list">
 			{
 				projects.map((p, i) => (
-					<li class="reveal" style={`--i: ${3 + experience.length + i}`}>
+					<li class="reveal" style={`--i: ${3 + timeline.length + i}`}>
 						<a class="project" href={p.href}>
 							<span class="shot-frame">
 								<picture class="shot">
