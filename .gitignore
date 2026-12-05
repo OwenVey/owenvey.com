@@ -34,3 +34,7 @@ pnpm-debug.log*
 
 # design tooling (local only)
 .hallmark/
+
+# Void generated files
+.void/
+.void-wrangler.jsonc

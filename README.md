@@ -5,14 +5,24 @@ and served as static files from Cloudflare Workers.
 
 ## Running it
 
-Needs Node 24+ and pnpm.
+Needs Node 26+ and the [Vite+ CLI](https://viteplus.dev/guide/).
 
 ```sh
-pnpm install
-pnpm dev          # localhost:4321
-pnpm build
-pnpm run deploy   # not `pnpm deploy`, which is a built-in pnpm command
+vp install
+vp run dev           # localhost:4321
+vp run build
 ```
+
+Deploy the prerendered site to Cloudflare with [Void](https://void.cloud/integrations/frameworks/astro).
+Connect your Cloudflare account once, then build and deploy:
+
+```sh
+vp exec void connect --platform cloudflare
+vp run deploy
+```
+
+Astro writes the static site to `dist/`. Void takes the Worker name and custom
+domains from `void.config.ts`.
 
 ## Updating
 
@@ -20,7 +30,7 @@ Site copy lives in [`src/content.ts`](src/content.ts). Images, the résumé and 
 are in `public/`.
 
 - The link-preview image is built from [`scripts/og-image.html`](scripts/og-image.html): edit it, then
-  run `pnpm og` (needs Google Chrome) to regenerate `og.jpg`. Keep it under about 300 KB, or
+  run `vp run og` (needs Google Chrome) to regenerate `og.jpg`. Keep it under about 300 KB, or
   WhatsApp won't show it.
 - Set the PDF title and author when exporting the résumé, because Google shows them in search results.
 - Images are cached for a week, so rename a replaced image if it needs to show up right away.
