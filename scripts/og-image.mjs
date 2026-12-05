@@ -1,5 +1,5 @@
 // Renders scripts/og-image.html to public/og.jpg with headless Chrome, then compresses it.
-// Usage: pnpm og   (set CHROME=/path/to/chrome if Chrome isn't in the usual macOS spot)
+// Usage: vp run og   (set CHROME=/path/to/chrome if Chrome isn't in the usual macOS spot)
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';

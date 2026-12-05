@@ -13,6 +13,8 @@ vp run dev           # localhost:4321
 vp run build
 ```
 
+Press Ctrl+C in the terminal running `vp run dev` to stop the server.
+
 Deploy the prerendered site to Cloudflare with [Void](https://void.cloud/integrations/frameworks/astro).
 Connect your Cloudflare account once, then build and deploy:
 

@@ -17,12 +17,8 @@ export default defineConfig({
         custom_domain: true,
       },
     ],
-    assets: {
-      not_found_handling: '404-page',
-    },
     observability: {
       enabled: true,
     },
   },
-  routing: { notFound: '404-page' },
 });

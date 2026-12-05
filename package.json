@@ -6,7 +6,6 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
     "deploy": "vp run build && void deploy --platform cloudflare --dir dist",
     "og": "node scripts/og-image.mjs"
   },
