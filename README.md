@@ -24,6 +24,12 @@ vp run deploy
 Astro writes the static site to `dist/`. Void takes the Worker name and custom
 domains from `void.config.ts`.
 
+## Code checks
+
+Run `vp check` for formatting, linting, and TypeScript checks. Use `vp fmt` to
+format supported files and `vp lint` to run linting on its own. Oxc does not
+check or format `.astro` templates directly.
+
 ## Updating
 
 Site copy lives in [`src/content.ts`](src/content.ts). Images, the résumé and the link-preview image
