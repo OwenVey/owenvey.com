@@ -1,22 +1,113 @@
-<!doctype html><html><head><meta charset="utf-8">
-<!-- The link-preview card (public/og.jpg), 1200x630. Edit here, then run `pnpm og`.
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- The link-preview card (public/og.jpg), 1200x630. Edit here, then run `pnpm og`.
      Open this file in a browser to preview it. Fonts come from Google Fonts, so rendering needs a
      connection. -->
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Geist+Mono:wght@500&display=block" rel="stylesheet">
-<style>
-html,body{margin:0;background:#111110}
-.og{width:1200px;height:630px;position:relative;overflow:hidden;font-family:Geist,system-ui,sans-serif;display:flex;align-items:center;gap:64px;padding:0 88px 44px;box-sizing:border-box;
-  background:radial-gradient(600px 500px at 22% 50%,rgb(255 90 31/.16),transparent 70%),#111110;color:#f4f4f2}
-.grid{position:absolute;inset:0}
-.photo{flex:none;width:310px;height:310px;border-radius:52px;position:relative;z-index:1;box-shadow:0 0 0 10px #111110,0 0 0 16px #ff5a1f,0 30px 60px rgb(0 0 0/.5)}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
-.txt{position:relative;z-index:1}
-h1{margin:0;font-size:108px;line-height:1;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
-h1 em{font-style:normal;color:#ff5a1f}
-p{margin:26px 0 0;font-size:40px;line-height:1.2;font-weight:500;letter-spacing:-.015em;max-width:640px;color:#c9c9c5}
-.url{position:absolute;left:88px;bottom:80px;font:500 26px "Geist Mono",monospace;letter-spacing:.04em;color:#8a8a86}
-</style></head><body><div class="og">
-<svg class="grid" viewBox="0 0 1200 630"><g stroke="#f4f4f2" stroke-opacity=".12" stroke-width="2"><path d="M0 48H1200M0 582H1200M48 0V630M1152 0V630"/></g><g stroke="#f4f4f2" stroke-opacity=".45" stroke-width="2"><path d="M36 48h24M48 36v24M1140 48h24M1152 36v24M36 582h24M48 570v24M1140 582h24M1152 570v24"/></g></svg>
-<div class="photo"><img src="../public/images/headshot-960.jpg"></div>
-<div class="txt"><h1>Hi, I'm <em>Owen</em>.</h1><p>Building fast, simple interfaces with clean UX.</p></div>
-<div class="url">OWENVEY.COM</div></div></body></html>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@500;800&family=Geist+Mono:wght@500&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #111110;
+      }
+      .og {
+        width: 1200px;
+        height: 630px;
+        position: relative;
+        overflow: hidden;
+        font-family: Geist, system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        padding: 0 88px 44px;
+        box-sizing: border-box;
+        background:
+          radial-gradient(600px 500px at 22% 50%, rgb(255 90 31/0.16), transparent 70%), #111110;
+        color: #f4f4f2;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+      }
+      .photo {
+        flex: none;
+        width: 310px;
+        height: 310px;
+        border-radius: 52px;
+        position: relative;
+        z-index: 1;
+        box-shadow:
+          0 0 0 10px #111110,
+          0 0 0 16px #ff5a1f,
+          0 30px 60px rgb(0 0 0/0.5);
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        display: block;
+      }
+      .txt {
+        position: relative;
+        z-index: 1;
+      }
+      h1 {
+        margin: 0;
+        font-size: 108px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+      }
+      h1 em {
+        font-style: normal;
+        color: #ff5a1f;
+      }
+      p {
+        margin: 26px 0 0;
+        font-size: 40px;
+        line-height: 1.2;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        max-width: 640px;
+        color: #c9c9c5;
+      }
+      .url {
+        position: absolute;
+        left: 88px;
+        bottom: 80px;
+        font:
+          500 26px 'Geist Mono',
+          monospace;
+        letter-spacing: 0.04em;
+        color: #8a8a86;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <svg class="grid" viewBox="0 0 1200 630">
+        <g stroke="#f4f4f2" stroke-opacity=".12" stroke-width="2">
+          <path d="M0 48H1200M0 582H1200M48 0V630M1152 0V630" />
+        </g>
+        <g stroke="#f4f4f2" stroke-opacity=".45" stroke-width="2">
+          <path
+            d="M36 48h24M48 36v24M1140 48h24M1152 36v24M36 582h24M48 570v24M1140 582h24M1152 570v24"
+          />
+        </g>
+      </svg>
+      <div class="photo"><img src="../public/images/headshot-960.jpg" /></div>
+      <div class="txt">
+        <h1>Hi, I'm <em>Owen</em>.</h1>
+        <p>Building fast, simple interfaces with clean UX.</p>
+      </div>
+      <div class="url">OWENVEY.COM</div>
+    </div>
+  </body>
+</html>

@@ -41,59 +41,110 @@
   --r-lg: 14px;
   --row-gap: 28px;
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { overflow-x: clip; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: clip;
+}
 html {
   -webkit-tap-highlight-color: transparent; /* no gray flash on tap; the buttons have their own press state */
   -webkit-text-size-adjust: 100%;
 }
-a, button { touch-action: manipulation; }
-button, .links a { user-select: none; -webkit-user-select: none; }
+a,
+button {
+  touch-action: manipulation;
+}
+button,
+.links a {
+  user-select: none;
+  -webkit-user-select: none;
+}
 body {
-  --pad-top: clamp(64px, 14vh, 140px); --pad-bottom: 96px; --gap: 112px; --edge: 24px;
+  --pad-top: clamp(64px, 14vh, 140px);
+  --pad-bottom: 96px;
+  --gap: 112px;
+  --edge: 24px;
   --rule-top: calc(-0.4 * var(--pad-top));
   position: relative;
   margin: 0;
   min-height: 100dvh;
   /* the page draws under the notch in landscape (viewport-fit=cover), so keep content out of it */
-  padding: var(--pad-top) max(24px, env(safe-area-inset-right)) var(--pad-bottom) max(24px, env(safe-area-inset-left));
+  padding: var(--pad-top) max(24px, env(safe-area-inset-right)) var(--pad-bottom)
+    max(24px, env(safe-area-inset-left));
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-::selection { background: var(--highlight); color: var(--text); }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--highlight);
+  color: var(--text);
+}
 
 /* background: a fine grain texture across the whole page. Absolute, not fixed: iOS Safari tints its
    status bar and toolbar with the color of a fixed element touching the screen edge. */
 body::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-color: var(--grain-color);
   mask: var(--grain) 0 0 / 160px 160px repeat;
 }
 
-.page { position: relative; width: 100%; max-width: 840px; margin: 0 auto; }
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+}
 
 /* ---------- blueprint frame ---------- */
 
 /* layout guides: two lines just outside the content column, running the full page, crossed by
    full-width rules between sections, with a crosshair wherever they meet */
 .page::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  top: calc(-1 * var(--pad-top)); bottom: calc(-1 * var(--pad-bottom));
-  left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge));
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(-1 * var(--pad-top));
+  bottom: calc(-1 * var(--pad-bottom));
+  left: calc(-1 * var(--edge));
+  right: calc(-1 * var(--edge));
   border-inline: 1px solid var(--guide);
   animation: draw-y 600ms var(--ease) both;
 }
-.page::after, .section::before, .section:last-child::after, .is-404 .intro::after {
+.page::after,
+.section::before,
+.section:last-child::after,
+.is-404 .intro::after {
   /* where the vertical guides sit, measured from this rule's own edges */
   --at: calc(100vw - var(--edge));
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: -100vw; right: -100vw; height: 13px; translate: 0 -50%;
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -100vw;
+  right: -100vw;
+  height: 13px;
+  translate: 0 -50%;
   background:
     linear-gradient(var(--cross), var(--cross)) left calc(var(--at) - 0.25px) center / 1.5px 13px,
     linear-gradient(var(--cross), var(--cross)) left calc(var(--at) - 6px) center / 13px 1.5px,
@@ -103,43 +154,90 @@ body::before {
   background-repeat: no-repeat;
   animation: draw-x 450ms var(--ease) both;
 }
-.page::after { top: var(--rule-top); }
-.section::before { top: calc(-0.5 * var(--gap)); }
-.section:last-child::after { top: auto; bottom: calc(-0.5 * var(--pad-bottom)); translate: 0 50%; }
+.page::after {
+  top: var(--rule-top);
+}
+.section::before {
+  top: calc(-0.5 * var(--gap));
+}
+.section:last-child::after {
+  top: auto;
+  bottom: calc(-0.5 * var(--pad-bottom));
+  translate: 0 50%;
+}
 
 /* one annotation style for every small monospace label: frame labels, dates, tags */
-.label, .job-dates, .tags {
-  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; line-height: 1.2;
-  letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+.label,
+.job-dates,
+.tags {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
 /* frame labels sit just under a rule, inset from the left guide */
 .label {
-  position: absolute; z-index: 1; margin: 0; left: calc(-1 * var(--edge) + 16px);
-  white-space: nowrap; pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  left: calc(-1 * var(--edge) + 16px);
+  white-space: nowrap;
+  pointer-events: none;
   animation: fade-in 250ms 200ms var(--ease) both;
 }
-.label-start { top: calc(var(--rule-top) + 10px); }
-.label-foot { top: calc(100% + 0.75 * var(--pad-bottom)); translate: 0 -50%; }
+.label-start {
+  top: calc(var(--rule-top) + 10px);
+}
+.label-foot {
+  top: calc(100% + 0.75 * var(--pad-bottom));
+  translate: 0 -50%;
+}
 
 /* theme toggle: centered in the top cell, between the top of the page and the top rule */
 .toggle {
-  position: absolute; z-index: 1;
-  top: var(--toggle-top, calc((var(--rule-top) - var(--pad-top)) / 2 - 20px)); right: calc(-1 * var(--edge) + 16px);
-  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  border-radius: var(--r-sm); cursor: pointer; color: var(--text);
+  position: absolute;
+  z-index: 1;
+  top: var(--toggle-top, calc((var(--rule-top) - var(--pad-top)) / 2 - 20px));
+  right: calc(-1 * var(--edge) + 16px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  color: var(--text);
   animation: fade-in 220ms ease-out both;
 }
-.toggle[hidden] { display: none; }
-.toggle svg { width: 18px; height: 18px; }
-.toggle .moon { display: none; }
-.toggle[data-current="dark"] .sun { display: none; }
-.toggle[data-current="dark"] .moon { display: block; }
+.toggle[hidden] {
+  display: none;
+}
+.toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.toggle .moon {
+  display: none;
+}
+.toggle[data-current='dark'] .sun {
+  display: none;
+}
+.toggle[data-current='dark'] .moon {
+  display: block;
+}
 
 /* theme switch: the new theme is revealed by a growing circle (see src/scripts/theme-toggle.ts),
    so turn off the browser's default cross-fade */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
 /* ---------- intro ---------- */
 
@@ -151,24 +249,42 @@ body::before {
 }
 
 .photo {
-  display: block; width: 160px; height: 160px; border-radius: var(--r-lg);
-  object-fit: cover; object-position: 50% 30%;
+  display: block;
+  width: 160px;
+  height: 160px;
+  border-radius: var(--r-lg);
+  object-fit: cover;
+  object-position: 50% 30%;
   rotate: -3deg;
-  box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--accent);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 0 0 7px var(--accent);
 }
 
 /* a soft warm halo behind the headshot */
-.intro > picture { position: relative; display: block; justify-self: start; }
+.intro > picture {
+  position: relative;
+  display: block;
+  justify-self: start;
+}
 .intro > picture::before {
-  content: ""; position: absolute; inset: -130px; z-index: -1; pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: -130px;
+  z-index: -1;
+  pointer-events: none;
   background: radial-gradient(circle closest-side, var(--glow), transparent);
 }
 
 /* 404: the photo tile, holding the status code instead of a face */
 .tile {
-  display: grid; place-items: center;
-  background: var(--accent); color: var(--on-accent);
-  font-size: 3.25rem; font-weight: 700; letter-spacing: -0.04em;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -179,104 +295,224 @@ h1 {
   letter-spacing: -0.035em;
   line-height: 1.05;
 }
-h1, h2, h3 { text-wrap: balance; }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
 h1 mark {
   color: inherit;
   background: linear-gradient(transparent 52%, var(--highlight) 52% 84%, transparent 84%);
 }
 
-.bio { margin: 0 0 24px; max-width: 52ch; font-size: 1.125rem; line-height: 1.55; color: var(--muted); text-wrap: balance; }
-
-.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.links a {
-  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
-  border-radius: var(--r-sm);
-  font-size: 0.9375rem; font-weight: 600; color: var(--text); text-decoration: none;
+.bio {
+  margin: 0 0 24px;
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: balance;
 }
-.links a svg { width: 16px; height: 16px; flex: none; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 14px;
+  border-radius: var(--r-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.links a svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
 
 /* the raised button surface, shared by the links row and the theme toggle. The border is
    transparent and painted by a second gradient, so the rim itself catches the light: no separate
    highlight line inside it. Pressing sinks the button flat: the lift becomes an inner shadow. */
-.links a, .toggle {
-  --face-top: var(--btn-top); --face-bottom: var(--btn-bottom);
-  --rim-top: var(--btn-rim-top); --rim-bottom: var(--btn-rim-bottom);
+.links a,
+.toggle {
+  --face-top: var(--btn-top);
+  --face-bottom: var(--btn-bottom);
+  --rim-top: var(--btn-rim-top);
+  --rim-bottom: var(--btn-rim-bottom);
   border: 1.5px solid transparent;
   background:
     linear-gradient(var(--face-top), var(--face-bottom)) padding-box,
     linear-gradient(var(--rim-top), var(--rim-bottom)) border-box;
-  box-shadow: 0 1px 2px var(--btn-lift), inset 0 0 0 transparent;
-  transition: translate 150ms var(--ease), box-shadow 150ms var(--ease);
+  box-shadow:
+    0 1px 2px var(--btn-lift),
+    inset 0 0 0 transparent;
+  transition:
+    translate 150ms var(--ease),
+    box-shadow 150ms var(--ease);
 }
-.links a:active, .toggle:active {
-  translate: 0 0; transition-duration: 60ms;
-  box-shadow: 0 0 0 transparent, inset 0 1px 2px rgb(0 0 0 / 0.1);
+.links a:active,
+.toggle:active {
+  translate: 0 0;
+  transition-duration: 60ms;
+  box-shadow:
+    0 0 0 transparent,
+    inset 0 1px 2px rgb(0 0 0 / 0.1);
 }
 /* primary: an orange face with a sheen toward the top, a bright rim fading to a deep one, and a
    warm glow beneath */
 .links a.primary {
-  --face-top: #ff7642; --face-bottom: var(--accent);
-  --rim-top: #ff9a72; --rim-bottom: #d9440f;
+  --face-top: #ff7642;
+  --face-bottom: var(--accent);
+  --rim-top: #ff9a72;
+  --rim-bottom: #d9440f;
   color: var(--on-accent);
   text-shadow: 0 1px 1px rgb(120 30 0 / 0.25);
-  box-shadow: 0 1px 2px rgb(160 40 0 / 0.25), 0 3px 8px -2px rgb(255 90 31 / 0.45), inset 0 0 0 transparent;
+  box-shadow:
+    0 1px 2px rgb(160 40 0 / 0.25),
+    0 3px 8px -2px rgb(255 90 31 / 0.45),
+    inset 0 0 0 transparent;
 }
 .links a.primary:active {
-  box-shadow: 0 0 0 transparent, 0 0 0 transparent, inset 0 1px 3px rgb(120 30 0 / 0.3);
+  box-shadow:
+    0 0 0 transparent,
+    0 0 0 transparent,
+    inset 0 1px 3px rgb(120 30 0 / 0.3);
 }
 
 /* ---------- sections ---------- */
 
-.section { position: relative; margin-top: var(--gap); }
+.section {
+  position: relative;
+  margin-top: var(--gap);
+}
 /* section headings sit flush left, marked with the same highlighter stroke as the name in the intro */
 .section h2 {
-  width: fit-content; margin: 0 0 32px;
-  font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  width: fit-content;
+  margin: 0 0 32px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   background: linear-gradient(transparent 52%, var(--highlight) 52% 84%, transparent 84%);
 }
-.section h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+.section h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
 
 /* experience: dates | timeline rail | logo + text */
 .jobs {
   --marker-center: 14px;
   isolation: isolate;
-  position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--row-gap);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--row-gap);
 }
-.jobs::before, .jobs::after {
-  content: ""; position: absolute; z-index: -1; left: calc(var(--col) + var(--gutter) / 2 - 1px); width: 2px;
+.jobs::before,
+.jobs::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--col) + var(--gutter) / 2 - 1px);
+  width: 2px;
   /* The grid area ends before the gap. Extend through it to the marker. */
-  top: var(--marker-center); bottom: calc(-1 * (var(--row-gap) + var(--marker-center)));
+  top: var(--marker-center);
+  bottom: calc(-1 * (var(--row-gap) + var(--marker-center)));
   border-radius: 2px;
 }
-.jobs::before { grid-row-end: var(--timeline-last-row); background: var(--border); }
-.jobs::after { grid-row-end: 2; background: linear-gradient(var(--accent), var(--border)); }
-.job { position: relative; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: var(--gutter); }
-.job::before {
-  content: ""; position: absolute; left: calc(var(--col) + var(--gutter) / 2 - 6px); top: calc(var(--marker-center) - 6px);
-  width: 12px; height: 12px; border-radius: 50%;
-  background: var(--bg); box-shadow: inset 0 0 0 2px var(--border-hover);
+.jobs::before {
+  grid-row-end: var(--timeline-last-row);
+  background: var(--border);
 }
-.job:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--highlight); }
+.jobs::after {
+  grid-row-end: 2;
+  background: linear-gradient(var(--accent), var(--border));
+}
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  gap: var(--gutter);
+}
+.job::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--col) + var(--gutter) / 2 - 6px);
+  top: calc(var(--marker-center) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--border-hover);
+}
+.job:first-child::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--highlight);
+}
 .job-dates {
   /* Center the visible numerals, which sit slightly above the middle of the line box. */
   margin: calc(var(--marker-center) - 0.5lh + 0.5px) 0 0;
   text-align: right;
 }
-.job-body { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; }
-.job-body h3 { margin-block-start: calc(var(--marker-center) - 0.5lh + 0.5px); }
+.job-body {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.job-body h3 {
+  margin-block-start: calc(var(--marker-center) - 0.5lh + 0.5px);
+}
 /* the company's logo, tinted with CSS: brand color on white in light mode, white on the brand color in dark */
 .logo {
-  display: grid; width: 44px; height: 44px; padding: 7px; border-radius: var(--r-sm);
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 7px;
+  border-radius: var(--r-sm);
   background: light-dark(#fff, var(--brand));
   border: 1.5px solid light-dark(var(--border), rgb(255 255 255 / 0.1));
 }
-.logo-mark { background: light-dark(var(--brand), #fff); mask: var(--logo) center / contain no-repeat; }
-.job-at { color: var(--muted); font-weight: 500; }
-.job-summary { margin: 6px 0 0; max-width: 60ch; color: var(--muted); line-height: 1.55; text-wrap: pretty; }
+.logo-mark {
+  background: light-dark(var(--brand), #fff);
+  mask: var(--logo) center / contain no-repeat;
+}
+.job-at {
+  color: var(--muted);
+  font-weight: 500;
+}
+.job-summary {
+  margin: 6px 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
 
 .more {
-  display: inline-flex; align-items: center; gap: 6px; margin: var(--row-gap) 0 0 var(--content);
-  font-weight: 600; color: var(--text); text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--row-gap) 0 0 var(--content);
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
 }
 /* underline: a quiet gray line at rest; on hover an orange one draws across it from the left */
 .more span {
@@ -286,21 +522,49 @@ h1 mark {
     linear-gradient(var(--border-hover), var(--border-hover)) left bottom / 100% 2px no-repeat;
   transition: background-size 350ms var(--ease);
 }
-.more:focus-visible span { background-size: 100% 2px, 100% 2px; }
-.more svg { width: 16px; height: 16px; transition: translate 150ms var(--ease); }
+.more:focus-visible span {
+  background-size:
+    100% 2px,
+    100% 2px;
+}
+.more svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 150ms var(--ease);
+}
 
 /* projects: thumbnail in the meta column, text on the content edge; the whole row is the link */
-.projects { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--row-gap); }
-.project {
-  display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: var(--gutter); align-items: start;
-  color: var(--text); text-decoration: none;
+.projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--row-gap);
 }
-.shot-frame { position: relative; display: block; }
+.project {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+  color: var(--text);
+  text-decoration: none;
+}
+.shot-frame {
+  position: relative;
+  display: block;
+}
 /* Viewfinder brackets tighten around the thumbnail on hover and keyboard focus. */
-@property --c { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --c {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
 .shot-frame::before {
   --c: var(--border-hover);
-  content: ""; position: absolute; inset: -7px; pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
   background:
     linear-gradient(var(--c), var(--c)) left top / 14px 1.5px,
     linear-gradient(var(--c), var(--c)) left top / 1.5px 14px,
@@ -311,82 +575,228 @@ h1 mark {
     linear-gradient(var(--c), var(--c)) right bottom / 14px 1.5px,
     linear-gradient(var(--c), var(--c)) right bottom / 1.5px 14px;
   background-repeat: no-repeat;
-  transition: inset 150ms var(--ease), --c 150ms var(--ease);
+  transition:
+    inset 150ms var(--ease),
+    --c 150ms var(--ease);
 }
-.shot { display: block; overflow: hidden; border-radius: var(--r-sm); aspect-ratio: 16 / 10; background: var(--border); }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.project-text { display: flex; flex-direction: column; gap: 6px; }
-.project-head { display: flex; align-items: center; gap: 6px; }
-.project-head svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: color 150ms var(--ease), translate 150ms var(--ease); }
-.project p { margin: 0; max-width: 60ch; color: var(--muted); line-height: 1.55; text-wrap: pretty; }
-.tags { margin-top: 4px; }
+.shot {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  aspect-ratio: 16 / 10;
+  background: var(--border);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.project-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.project-head svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--muted);
+  transition:
+    color 150ms var(--ease),
+    translate 150ms var(--ease);
+}
+.project p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.tags {
+  margin-top: 4px;
+}
 /* hover: orange marks the target, same as the résumé link */
-.project:is(:focus-visible, :active) .shot-frame::before { inset: -4px; --c: var(--accent); }
+.project:is(:focus-visible, :active) .shot-frame::before {
+  inset: -4px;
+  --c: var(--accent);
+}
 
 /* hover styles only for a real mouse: on touch, a tap leaves :hover stuck on until the next tap
    elsewhere. Touch gets the :active press states instead. */
 @media (hover: hover) and (pointer: fine) {
-  .links a:hover, .toggle:hover { --rim-top: var(--btn-rim-top-hover); --rim-bottom: var(--btn-rim-bottom-hover); }
-  .links a:hover:not(:active), .toggle:hover:not(:active) { translate: 0 -1px; }
-  .links a.primary:hover {
-    --face-top: #f86a35; --face-bottom: var(--accent-hover);
-    --rim-top: #ff8a5c; --rim-bottom: #c43d0c;
+  .links a:hover,
+  .toggle:hover {
+    --rim-top: var(--btn-rim-top-hover);
+    --rim-bottom: var(--btn-rim-bottom-hover);
   }
-  .more:hover span { background-size: 100% 2px, 100% 2px; }
-  .more:hover svg { translate: 0 2px; }
-  .project:hover .shot-frame::before { inset: -4px; --c: var(--accent); }
-  .project:hover .project-head svg { color: var(--accent); translate: 2px -2px; }
+  .links a:hover:not(:active),
+  .toggle:hover:not(:active) {
+    translate: 0 -1px;
+  }
+  .links a.primary:hover {
+    --face-top: #f86a35;
+    --face-bottom: var(--accent-hover);
+    --rim-top: #ff8a5c;
+    --rim-bottom: #c43d0c;
+  }
+  .more:hover span {
+    background-size:
+      100% 2px,
+      100% 2px;
+  }
+  .more:hover svg {
+    translate: 0 2px;
+  }
+  .project:hover .shot-frame::before {
+    inset: -4px;
+    --c: var(--accent);
+  }
+  .project:hover .project-head svg {
+    color: var(--accent);
+    translate: 2px -2px;
+  }
 }
 
 /* ---------- 404: the same frame, centered on screen, with one cell holding the message ---------- */
 
 body.is-404 {
-  --pad-top: 50vh; --pad-bottom: 50vh; --rule-top: -56px;
+  --pad-top: 50vh;
+  --pad-bottom: 50vh;
+  --rule-top: -56px;
   /* the top cell runs to the top of the screen here, so sit in a 56px band above the rule instead */
   --toggle-top: calc(var(--rule-top) - 28px - 20px);
-  display: grid; place-items: center; overflow: clip; padding-block: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding-block: 0;
 }
-.is-404 .intro { position: relative; }
-.is-404 .intro::after { top: auto; bottom: -56px; translate: 0 50%; }
+.is-404 .intro {
+  position: relative;
+}
+.is-404 .intro::after {
+  top: auto;
+  bottom: -56px;
+  translate: 0 50%;
+}
 
 /* ---------- motion ---------- */
 
 /* everything rises in on load, one after another: the intro first, then each .reveal block in
    page order, numbered with --i in the markup */
-@keyframes rise { from { opacity: 0; translate: 0 16px; } }
-@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
 /* the guide lines draft themselves on load: verticals downward, rules outward from the middle */
-@keyframes draw-y { from { clip-path: inset(0 0 100% 0); } }
-@keyframes draw-x { from { clip-path: inset(0 50%); } }
-.intro > picture, .intro > .tile, .intro h1, .intro .bio, .intro .links {
+@keyframes draw-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes draw-x {
+  from {
+    clip-path: inset(0 50%);
+  }
+}
+.intro > picture,
+.intro > .tile,
+.intro h1,
+.intro .bio,
+.intro .links {
   animation: rise 250ms 40ms var(--ease) both;
 }
-.intro h1 { animation-delay: 75ms; }
-.intro .bio { animation-delay: 110ms; }
-.intro .links { animation-delay: 145ms; }
-.reveal { animation: rise 250ms calc(180ms + var(--i, 0) * 30ms) var(--ease) both; }
+.intro h1 {
+  animation-delay: 75ms;
+}
+.intro .bio {
+  animation-delay: 110ms;
+}
+.intro .links {
+  animation-delay: 145ms;
+}
+.reveal {
+  animation: rise 250ms calc(180ms + var(--i, 0) * 30ms) var(--ease) both;
+}
 /* the experience timeline draws itself down alongside its first entry */
-.jobs::before, .jobs::after { animation: draw-y 500ms 210ms var(--ease) both; }
+.jobs::before,
+.jobs::after {
+  animation: draw-y 500ms 210ms var(--ease) both;
+}
 
 /* ---------- small screens: one column; the meta column folds above its content ---------- */
 
 @media (max-width: 40rem) {
-  body { --pad-top: 88px; --gap: 80px; --edge: 12px; }
-  body.is-404 { --pad-top: 50vh; }
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .photo { width: 128px; height: 128px; }
-  .intro > picture::before { inset: -100px; }
-  .tile { font-size: 2.75rem; }
-  .jobs { --marker-center: 10px; padding-left: 28px; }
-  .jobs::before, .jobs::after { left: 5px; }
-  .job { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .job::before { left: -28px; }
-  .job-dates { text-align: left; }
-  .job-body h3 { margin-block-start: 0; }
-  .more { margin-left: 28px; }
-  .project { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; }
+  body {
+    --pad-top: 88px;
+    --gap: 80px;
+    --edge: 12px;
+  }
+  body.is-404 {
+    --pad-top: 50vh;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .photo {
+    width: 128px;
+    height: 128px;
+  }
+  .intro > picture::before {
+    inset: -100px;
+  }
+  .tile {
+    font-size: 2.75rem;
+  }
+  .jobs {
+    --marker-center: 10px;
+    padding-left: 28px;
+  }
+  .jobs::before,
+  .jobs::after {
+    left: 5px;
+  }
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .job::before {
+    left: -28px;
+  }
+  .job-dates {
+    text-align: left;
+  }
+  .job-body h3 {
+    margin-block-start: 0;
+  }
+  .more {
+    margin-left: 28px;
+  }
+  .project {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
