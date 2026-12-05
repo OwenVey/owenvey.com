@@ -8,3 +8,10 @@ catalog:
   vite-plus: 1.9.0
 overrides:
   vite@*: 'catalog:'
+permissions:
+  void:
+    skills: [migrate-vite-cloudflare-to-void, void]
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills

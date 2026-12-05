@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "vp run build && void deploy --platform cloudflare --dir dist",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -20,8 +21,11 @@
     "vite-plus": "catalog:",
     "void": "1.13.1"
   },
-  "engines": {
-    "node": ">=26"
-  },
-  "packageManager": "pnpm@12.26.0"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  }
 }

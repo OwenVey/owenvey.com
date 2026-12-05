@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+  staged: {
+    '*': 'vp check --fix',
+  },
   fmt: { ignorePatterns: ['.agents/**', 'pnpm-lock.yaml'], semi: true, singleQuote: true },
   lint: {
     plugins: ['unicorn', 'typescript', 'oxc', 'import'],
