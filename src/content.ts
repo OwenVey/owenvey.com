@@ -1,3 +1,7 @@
+import flip7 from './assets/projects/flip7.png';
+import palwiz from './assets/projects/palwiz.png';
+import watchly from './assets/projects/watchly.jpg';
+
 // Everything you'll want to edit lives here.
 
 export const site = {
@@ -81,16 +85,16 @@ export const experience = [
 ];
 
 // `href` is the live site. `tags` are the main tools, kept to two or three.
-// `image` is a screenshot's path in public/images/projects without the extension: each one is saved as
-// .avif, .webp and .jpg at 320×200 (2× the 160px thumbnail). It's decorative: the project's link is
-// named by its text, so the screenshot gets no alt text.
+// `image` is a screenshot in src/assets/projects, imported above: any 16:10 PNG or JPEG of at least 320×200
+// (2× the 160px thumbnail). Astro resizes it and builds the AVIF, WebP and JPEG versions. It's decorative:
+// the project's link is named by its text, so the screenshot gets no alt text.
 export const projects = [
   {
     name: 'Flip 7',
     description:
       'A real-time multiplayer card game for up to 16 players, with invite links, bots, and spectator mode. No account needed.',
     href: 'https://flip7.owenvey.com',
-    image: '/images/projects/flip7',
+    image: flip7,
     tags: ['SolidJS', 'Cloudflare', 'WebSockets'],
   },
   {
@@ -98,14 +102,14 @@ export const projects = [
     description:
       'Find your next movie or show with advanced filters, search across categories, and ratings from TMDB and OMDb.',
     href: 'https://watchly.owenvey.com',
-    image: '/images/projects/watchly',
+    image: watchly,
     tags: ['React', 'TanStack', 'Tailwind'],
   },
   {
     name: 'Palwiz',
     description: 'Stats, items, and abilities for everything in Palworld.',
     href: 'https://palwiz.vercel.app',
-    image: '/images/projects/palwiz',
+    image: palwiz,
     tags: ['Next.js', 'React', 'Tailwind'],
   },
 ];
