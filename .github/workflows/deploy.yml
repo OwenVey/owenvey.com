@@ -1,0 +1,31 @@
+# Checks and deploys main to production on Cloudflare (owenvey.com).
+# The deploy step runs the package.json `deploy` script: `vp run build && void deploy`.
+# Based on the workflow `void init --github` generates, using Vite+'s setup-vp action.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  # Redeploy main by hand from the Actions tab.
+  workflow_dispatch:
+# Latest push wins: a newer commit is never overtaken by an older deploy.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://owenvey.com
+    steps:
+      - uses: actions/checkout@v6
+      # Installs Vite+, Node.js from .node-version, pnpm from package.json, and dependencies.
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with: { node-version-file: .node-version, cache: true }
+      - run: vp check
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: vp run deploy

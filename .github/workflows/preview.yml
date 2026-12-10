@@ -1,0 +1,65 @@
+# Checks each pull request, deploys it to a Cloudflare Preview named pr-<number>, and comments
+# the URL. The preview is deleted when the pull request closes. Production is never changed here;
+# see deploy.yml. Based on the workflow in Void's Cloudflare guide (Pull request previews).
+name: Preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number }}
+  # A new push cancels an older preview deploy; cleanup waits for it instead.
+  cancel-in-progress: ${{ github.event.action != 'closed' }}
+jobs:
+  deploy:
+    # Fork and Dependabot pull requests get no repository secrets.
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # Installs Vite+, Node.js from .node-version, pnpm from package.json, and dependencies.
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with: { node-version-file: .node-version, cache: true }
+      - run: vp check
+      - run: vp run build
+      - id: preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW: pr-${{ github.event.pull_request.number }}
+        run: |
+          vp exec void deploy --platform cloudflare --dir dist --preview "$PREVIEW" --json > preview.json
+          url=$(jq -er .previewUrl preview.json)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      # The preview URL never changes for a pull request, so comment once.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.preview.outputs.url }}
+        run: |
+          if ! gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qF "$URL"; then
+            gh pr comment "$PR" --body "Preview: $URL"
+          fi
+  cleanup:
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      # Trusted base-branch code; it still exists after the pull request closes.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with: { node-version-file: .node-version, cache: true }
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW: pr-${{ github.event.pull_request.number }}
+        run: vp exec void project preview delete "$PREVIEW" --platform cloudflare
