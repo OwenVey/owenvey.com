@@ -19,7 +19,7 @@
   "devDependencies": {
     "sharp": "0.35.6",
     "vite-plus": "catalog:",
-    "void": "1.13.1"
+    "void": "1.14.0"
   },
   "devEngines": {
     "packageManager": {
