@@ -1,7 +1,6 @@
-# Deploys each pull request to a Cloudflare Preview named pr-<number> and comments its URL.
-# The preview is deleted when the pull request closes. Production deploys from main through
-# Cloudflare Workers Builds; this workflow never changes production.
-# Based on https://void.cloud (Cloudflare integration → Pull request previews).
+# Checks each pull request, deploys it to a Cloudflare Preview named pr-<number>, and comments
+# the URL. The preview is deleted when the pull request closes. Production is never changed here;
+# see deploy.yml. Based on the workflow in Void's Cloudflare guide (Pull request previews).
 name: Preview
 on:
   pull_request:
@@ -23,18 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with: { node-version-file: .node-version, check-latest: true, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
+      # Installs Vite+, Node.js from .node-version, pnpm from package.json, and dependencies.
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with: { node-version-file: .node-version, cache: true }
+      - run: vp check
+      - run: vp run build
       - id: preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           PREVIEW: pr-${{ github.event.pull_request.number }}
         run: |
-          pnpm exec void deploy --platform cloudflare --dir dist --preview "$PREVIEW" --json > preview.json
+          vp exec void deploy --platform cloudflare --dir dist --preview "$PREVIEW" --json > preview.json
           url=$(jq -er .previewUrl preview.json)
           echo "url=$url" >> "$GITHUB_OUTPUT"
       # The preview URL never changes for a pull request, so comment once.
@@ -57,12 +56,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.base.ref }}
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with: { node-version-file: .node-version, check-latest: true, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with: { node-version-file: .node-version, cache: true }
       - env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           PREVIEW: pr-${{ github.event.pull_request.number }}
-        run: pnpm exec void project preview delete "$PREVIEW" --platform cloudflare
+        run: vp exec void project preview delete "$PREVIEW" --platform cloudflare
