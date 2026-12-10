@@ -2,8 +2,14 @@
 import Base from "../layouts/Base.astro";
 import { site, intro, email, links, resume, education, experience, projects } from "../content";
 import { Icon } from "astro-icon/components";
+import { Picture, getImage } from "astro:assets";
+import headshot from "../assets/headshot.png";
 
 const ogImage = new URL(site.ogImage, site.url).href;
+// The original photo is 3:4; the site shows a 4:5 crop from the top.
+const headshotCrop = { width: 480, height: 600, fit: "cover", position: "top" } as const;
+// A larger JPEG of the same crop for search engines (structured data below).
+const headshotLarge = await getImage({ src: headshot, ...headshotCrop, width: 960, height: 1200, format: "jpg" });
 const timeline = [...experience, education];
 
 // Tells search engines who this site is about (and which profiles are yours).
@@ -12,7 +18,7 @@ const personSchema = {
 	"@type": "Person",
 	name: site.name,
 	url: site.url,
-	image: new URL("/images/headshot-960.jpg", site.url).href,
+	image: new URL(headshotLarge.src, site.url).href,
 	jobTitle: site.jobTitle,
 	worksFor: { "@type": "Organization", name: experience[0].company },
 	description: site.description,
@@ -50,18 +56,16 @@ const personSchema = {
 	</Fragment>
 
 	<header class="intro">
-		<picture>
-			<source type="image/avif" srcset="/images/headshot-480.avif" />
-			<source type="image/webp" srcset="/images/headshot-480.webp" />
-			<img
-				class="photo"
-				src="/images/headshot-480.jpg"
-				width="160"
-				height="160"
-				alt="Owen smiling, in a cream short-sleeved shirt"
-				fetchpriority="high"
-			/>
-		</picture>
+		<Picture
+			src={headshot}
+			formats={["avif", "webp"]}
+			fallbackFormat="jpg"
+			{...headshotCrop}
+			class="photo"
+			alt="Owen smiling, in a cream short-sleeved shirt"
+			loading="eager"
+			fetchpriority="high"
+		/>
 		<div>
 			<h1>{intro.greeting} <mark>{intro.highlight}</mark>.</h1>
 			<p class="bio">{intro.bio}</p>
@@ -127,11 +131,15 @@ const personSchema = {
 					<li class="reveal" style={`--i: ${3 + timeline.length + i}`}>
 						<a class="project" href={p.href}>
 							<span class="shot-frame">
-								<picture class="shot">
-									<source type="image/avif" srcset={`${p.image}.avif`} />
-									<source type="image/webp" srcset={`${p.image}.webp`} />
-									<img src={`${p.image}.jpg`} alt="" width="320" height="200" loading="lazy" decoding="async" />
-								</picture>
+								<Picture
+									src={p.image}
+									formats={["avif", "webp"]}
+									fallbackFormat="jpg"
+									width={320}
+									height={200}
+									pictureAttributes={{ class: "shot" }}
+									alt=""
+								/>
 							</span>
 							<div class="project-text">
 								<div class="project-head">
