@@ -29,8 +29,8 @@ domains from `void.config.ts`.
 ## Code checks
 
 Run `vp check` for formatting, linting, and TypeScript checks. Use `vp fmt` to
-format supported files and `vp lint` to run linting on its own. Oxc does not
-check or format `.astro` templates directly.
+format supported files (including `.astro` templates) and `vp lint` to run
+linting on its own. Oxlint does not lint `.astro` templates directly.
 
 ## Updating
 
